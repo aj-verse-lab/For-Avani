@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Thousand Times, Avani ❤️</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#100c1b;color:#f9eaf0;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 20% 10%,#60374d,transparent 48%),
+ radial-gradient(ellipse at 90% 85%,#493052,transparent 50%),
+ linear-gradient(145deg,#100c1b,#24172b,#0b1020);
+}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+ position:absolute;width:2px;height:2px;border-radius:50%;
+ background:#fff2d9;animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+section{
+ min-height:100vh;padding:75px 22px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+}
+.hidden{display:none!important}
+.fade{animation:fade 1.3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tag{
+ font:10px Arial;letter-spacing:5px;
+ text-transform:uppercase;color:#dcb2c8;
+}
+h1{
+ font-size:clamp(43px,10vw,83px);
+ font-weight:normal;color:#ffe0ec;line-height:1.12;
+}
+h2{font-size:clamp(29px,7vw,44px);font-weight:normal;color:#f6cde0}
+h3{font-weight:normal;color:#f7d5e5}
+p{
+ max-width:650px;font-size:18px;
+ line-height:1.95;color:#e9dce8;
+}
+button{
+ border:1px solid #e8bfd4;
+ background:#eac5d6;color:#392335;
+ border-radius:35px;padding:15px 25px;
+ margin:13px 5px;font:15px Georgia;
+ cursor:pointer;transition:.3s;
+}
+button:hover{background:#ffe5ef;transform:translateY(-3px)}
+.card{
+ width:min(650px,100%);padding:27px 23px;
+ margin:14px 0;border-radius:20px;
+ border:1px solid #ffffff25;background:#ffffff09;
+}
+.heart{
+ font-size:48px;animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.moon{
+ width:115px;height:115px;border-radius:50%;
+ margin:30px;
+ background:radial-gradient(circle at 35% 30%,#fff9ed,#f5d8c7 48%,#c59ba9);
+ box-shadow:0 0 55px #f7d8d588,0 0 110px #f7d8d544;
+}
+.letter{
+ width:min(650px,100%);padding:35px 27px;
+ background:#f3e6d9;color:#594251;
+ text-align:left;box-shadow:0 20px 65px #0005;
+}
+.letter p{color:#5d4956;font-size:17px;line-height:2}
+.letter h2{color:#87566e}
+.tile{
+ padding:20px;margin:11px 0;
+ border:1px solid #ffffff20;border-radius:14px;
+ cursor:pointer;background:#ffffff08;
+}
+.tile:hover{background:#ffffff15}
+.answer{display:none;color:#f1cede;line-height:1.9;padding-top:12px}
+.tile.open .answer{display:block}
+.musicbox{
+ width:min(400px,95%);padding:26px;
+ border:1px solid #ffffff30;border-radius:20px;
+ background:#ffffff0b;
+}
+.musicicon{font-size:38px;animation:pulse 2s infinite}
+.musicstatus{font:12px Arial;color:#d5b8ca;line-height:1.8}
+footer{font:10px Arial;letter-spacing:3px;color:#bba7b9;margin-top:35px}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<section id="home">
+ <div class="tag">A little universe, created for one girl</div>
+ <div class="moon"></div>
+ <h1>A Thousand<br>Times, Avani.</h1>
+ <p>If I had a thousand beautiful things to say, somehow I would still find a thousand and one more.</p>
+ <h2>For you, my beautiful girl. ♡</h2>
+ <button onclick="startExperience()">Come inside, pretty girl ✨</button>
+ <footer>MADE WITH ALL MY AFFECTION</footer>
+</section>
+
+<section id="intro" class="hidden">
+ <div class="tag">Before the world gets quiet</div>
+ <h2>Hey, my favourite human.</h2>
+ <p>
+ I made a little place for you.
+ A place where you don't have to do anything,
+ achieve anything, or be anything other than yourself.
+ </p>
+ <p>
+ Just take a breath, get comfortable,
+ and let these little words find you.
+ </p>
+ <div class="heart">♡</div>
+ <button onclick="go('music')">Play our little atmosphere 🎵</button>
+</section>
+
+<section id="music" class="hidden">
+ <div class="tag">Chapter 01 · A melody for you</div>
+ <div class="musicbox">
+  <div class="musicicon">♫</div>
+  <h2>A little piece of magic</h2>
+  <p style="font-size:15px">
+   An original melody, created especially for this little world.
+  </p>
+  <button id="musicButton" onclick="toggleMusic()">▶ Play our melody</button>
+  <p class="musicstatus" id="musicStatus">
+   A little music is waiting for you.
+  </p>
+ </div>
+ <p>Imagine a quiet evening, soft lights, a beautiful sky and absolutely nowhere you need to rush to.</p>
+ <p>That's the feeling I wanted to create here.</p>
+ <button onclick="go('compliments')">Now, something about you ♡</button>
+</section>
+
+<section id="compliments" class="hidden">
+ <div class="tag">Chapter 02 · The Avani collection</div>
+ <h2>Twenty little reasons to adore you.</h2>
+ <p>Open these one by one. And don't pretend you aren't smiling.</p>
+ <div class="card">
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>01. Your smile 🌷</h3>
+   <div class="answer">If happiness had a face, I imagine it would look a little like yours when you smile.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>02. Your eyes ✨</h3>
+   <div class="answer">Honestly, how am I supposed to concentrate when eyes that beautiful exist?</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>03. Your intelligence 🧠</h3>
+   <div class="answer">I admire the way you think. Your mind is every bit as beautiful as your appearance.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>04. Your laugh 😂</h3>
+   <div class="answer">I hope you laugh that freely a million more times. It is one of the loveliest sounds.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>05. Your expressions 🙈</h3>
+   <div class="answer">Every little expression deserves a photograph. Especially the ones you don't realise you're making.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>06. Your love for stories 📚</h3>
+   <div class="answer">I love that you can disappear into a book and travel through a thousand worlds without leaving your place.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>07. Your curiosity</h3>
+   <div class="answer">Never stop asking questions, discovering things and looking at the world with that curious mind.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>08. Your little quirks</h3>
+   <div class="answer">The tiny things that make you different are exactly the things that make you memorable.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>09. Your voice</h3>
+   <div class="answer">There is something comforting about hearing someone you care about talk about their day.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>10. Your imagination</h3>
+   <div class="answer">You deserve a life as magical as the stories you love reading.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>11. Your determination</h3>
+   <div class="answer">I hope you always recognise how capable you are, even when you underestimate yourself.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>12. Your kindness</h3>
+   <div class="answer">The world needs more people who remember that little acts of kindness matter.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>13. Your spontaneous side</h3>
+   <div class="answer">Some of life's best moments happen without a plan. Keep that little spark alive.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>14. Your sense of humour</h3>
+   <div class="answer">You have no idea how much joy a perfectly timed laugh can bring.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>15. Your individuality</h3>
+   <div class="answer">There is only one you. And that is a pretty wonderful thing.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>16. Your dreams</h3>
+   <div class="answer">May you have the courage to chase every single one of them.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>17. Your little surprises</h3>
+   <div class="answer">You make the unexpected feel lovely. Never lose that magic.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>18. Your strength</h3>
+   <div class="answer">You are allowed to have difficult days too. Strength doesn't mean never needing a rest.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>19. Your beautiful heart</h3>
+   <div class="answer">I hope it always receives the gentleness, patience and care it deserves.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>20. Simply being Avani ❤️</h3>
+   <div class="answer">No explanation required. No competition. No replacement. Just you, being wonderfully you.</div>
+  </div>
+ </div>
+ <button onclick="go('pause')">A little daydream...</button>
+</section>
+
+<section id="pause" class="hidden">
+ <div class="tag">Chapter 03 · If I could pause time</div>
+ <h2>Just for a little while.</h2>
+ <p>
+ I would choose a quiet evening.
+ A beautiful sky.
+ Your favourite book.
+ Something delicious to eat.
+ And a moment where the world doesn't ask either of us to hurry.
+ </p>
+ <p>
+ We'd talk about absolutely everything and absolutely nothing.
+ We'd laugh at silly things.
+ And the simplest moment would feel like enough.
+ </p>
+ <div class="heart">🌙</div>
+ <p>Sometimes, the most beautiful daydreams are made of the simplest things.</p>
+ <button onclick="go('wishes')">I have some wishes for you</button>
+</section>
+
+<section id="wishes" class="hidden">
+ <div class="tag">Chapter 04 · A thousand wishes</div>
+ <h2>For the girl I adore.</h2>
+ <div class="card">
+  <p>May your mornings bring excitement.</p>
+  <p>May your evenings bring peace.</p>
+  <p>May your favourite books never end too soon.</p>
+  <p>May your coffee always be just right.</p>
+  <p>May you find magic in the smallest things.</p>
+  <p>May your dreams become bigger than your fears.</p>
+  <p>May you always have reasons to laugh.</p>
+  <p>May you never question whether you deserve happiness.</p>
+  <p>And may life surprise you with beautiful things when you least expect them.</p>
+ </div>
+ <button onclick="go('letter')">Open the letter I wrote for you 💌</button>
+</section>
+
+<section id="letter" class="hidden">
+ <div class="tag">Chapter 05 · From my heart to yours</div>
+ <h2>My dearest Avani,</h2>
+ <div class="letter">
+  <p>
+   I have been trying to find the perfect words for you.
+   But the funny thing about feelings is that sometimes the more you have to say,
+   the harder it becomes to find words big enough.
+  </p>
+  <p>
+   So let me begin with something simple.
+   You are a wonderful human being.
+  </p>
+  <p>
+   I adore the way your mind works, the stories you love,
+   the way you laugh, the expressions you make,
+   and all those little details that make you so beautifully different.
+  </p>
+  <p>
+   I hope you know that your worth isn't measured by how productive you are,
+   how perfect you look, or how much you accomplish.
+   You are worthy of love, respect, kindness and happiness on every kind of day.
+  </p>
+  <p>
+   There are memories I hold close, little conversations I remember,
+   and moments that still make me smile.
+   I wouldn't trade the fact that I got to experience those chapters of life.
+  </p>
+  <p>
+   If I could wrap up one feeling and send it to you,
+   it would be the feeling of being genuinely appreciated.
+   I would want you to feel seen, celebrated and valued,
+   without having to do anything to earn it.
+  </p>
+  <p>
+   I hope you never stop being the girl who loves stories,
+   who has a beautiful mind, who deserves the sweetest surprises,
+   and who can make someone smile just by being herself.
+  </p>
+  <p>
+   Thank you for being a part of my world.
+   I am genuinely glad our paths crossed.
+  </p>
+  <p>With all the affection I can fit into these words,</p>
+  <h2>Your Booboo ❤️</h2>
+ </div>
+ <button onclick="go('final')">One last surprise...</button>
+</section>
+
+<section id="final" class="hidden">
+ <div class="tag">The last page, for now</div>
+ <div class="heart">♡</div>
+ <h1>A thousand times,<br>I'd choose kindness<br>for you.</h1>
+ <p>
+ I hope you find happiness in a thousand little corners of this world.
+ I hope you smile without a reason.
+ I hope you feel proud of yourself.
+ </p>
+ <p>
+ And whenever you need a reminder that you are appreciated,
+ I hope these little words make you smile again.
+ </p>
+ <h2>Stay magical, Avani.</h2>
+ <div class="heart">❤️</div>
+ <footer>CREATED WITH LOVE · JIGAR</footer>
+</section>
+
+<script>
+// Create the night sky
+const sky=document.getElementById('stars');
+for(let i=0;i<120;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ const n=Math.random()*3+1;
+ s.style.width=n+'px';
+ s.style.height=n+'px';
+ sky.appendChild(s);
+}
+
+// Page navigation
+function go(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+ const x=document.getElementById(id);
+ x.classList.remove('hidden');
+ x.classList.remove('fade');
+ void x.offsetWidth;
+ x.classList.add('fade');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function startExperience(){go('intro')}
+
+// Original browser-generated romantic instrumental.
+// This is a newly composed sequence, not the copyrighted song.
+let audioContext=null;
+let master=null;
+let musicTimer=null;
+let playing=false;
+let noteIndex=0;
+let nextNoteTime=0;
+
+const melody=[
+ [261.63,329.63,392.00],
+ [293.66,349.23,440.00],
+ [246.94,329.63,392.00],
+ [220.00,293.66,349.23],
+ [261.63,329.63,392.00],
+ [196.00,261.63,329.63],
+ [220.00,293.66,392.00],
+ [196.00,246.94,329.63]
+];
+
+function playNote(freq,time,duration,volume){
+ const osc=audioContext.createOscillator();
+ const gain=audioContext.createGain();
+ const filter=audioContext.createBiquadFilter();
+
+ osc.type='sine';
+ osc.frequency.setValueAtTime(freq,time);
+ filter.type='lowpass';
+ filter.frequency.value=1400;
+
+ gain.gain.setValueAtTime(0.0001,time);
+ gain.gain.exponentialRampToValueAtTime(volume,time+0.04);
+ gain.gain.exponentialRampToValueAtTime(0.0001,time+duration);
+
+ osc.connect(filter);
+ filter.connect(gain);
+ gain.connect(master);
+
+ osc.start(time);
+ osc.stop(time+duration+0.1);
+}
+
+function scheduleMusic(){
+ if(!playing)return;
+
+ while(nextNoteTime<audioContext.currentTime+0.8){
+  const chord=melody[noteIndex%melody.length];
+  const t=nextNoteTime;
+
+  // Gentle piano-like broken chord
+  playNote(chord[0]*2,t,2.8,0.09);
+  playNote(chord[1]*2,t+0.22,2.5,0.065);
+  playNote(chord[2]*2,t+0.44,2.4,0.055);
+
+  // Soft lower harmony
+  playNote(chord[0],t,3.2,0.035);
+
+  nextNoteTime+=2.4;
+  noteIndex++;
+ }
+}
+
+async function toggleMusic(){
+ const button=document.getElementById('musicButton');
+ const status=document.getElementById('musicStatus');
+
+ if(!audioContext){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx){
+   status.textContent='Your browser does not support the music player.';
+   return;
+  }
+  audioContext=new AudioCtx();
+  master=audioContext.createGain();
+  master.gain.value=0.7;
+  master.connect(audioContext.destination);
+ }
+
+ if(playing){
+  playing=false;
+  clearInterval(musicTimer);
+  await audioContext.suspend();
+  button.textContent='▶ Play our melody';
+  status.textContent='The melody is resting for a little while.';
+ }else{
+  await audioContext.resume();
+  playing=true;
+  nextNoteTime=audioContext.currentTime+0.15;
+  scheduleMusic();
+  musicTimer=setInterval(scheduleMusic,300);
+  button.textContent='Ⅱ Pause our melody';
+  status.textContent='A little original melody, just for this moment. ♡';
+ }
+}
+</script>
+</body>
+</html>
