@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>In Every Little Detail, It's You ❤️</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#100d20;color:#f9edf5;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 15% 15%,#58304e,transparent 48%),
+ radial-gradient(ellipse at 85% 80%,#342b59,transparent 50%),
+ linear-gradient(145deg,#100d20,#21172d,#0c1022);
+}
+#sky{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+ position:absolute;width:3px;height:3px;border-radius:50%;
+ background:#fff3d9;animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+section{
+ min-height:100vh;padding:75px 22px;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+}
+.hidden{display:none!important}
+.kicker{
+ font:10px Arial;letter-spacing:5px;
+ text-transform:uppercase;color:#d9aecb;
+}
+h1{font-size:clamp(42px,10vw,82px);font-weight:normal;
+ line-height:1.13;color:#ffe0ed;margin:25px 0}
+h2{font-size:clamp(29px,7vw,45px);font-weight:normal;color:#f5cce2}
+h3{font-weight:normal;color:#f5d6e7}
+p{max-width:650px;font-size:18px;line-height:1.95;color:#e5d8e5}
+button{
+ background:#e9c2d7;color:#382139;border:0;
+ border-radius:30px;padding:15px 26px;margin:14px 5px;
+ font:15px Georgia;cursor:pointer;transition:.3s;
+}
+button:hover{transform:translateY(-3px);background:#ffe6ef}
+.panel{
+ width:min(650px,100%);padding:27px 24px;
+ margin:14px 0;background:#ffffff0a;
+ border:1px solid #ffffff25;border-radius:22px;
+}
+.letter{
+ width:min(650px,100%);padding:35px 26px;
+ background:#f3e6d9;color:#523b4a;
+ text-align:left;box-shadow:0 20px 65px #0005;
+}
+.letter p{color:#594555;font-size:17px;line-height:2}
+.letter h2{color:#80516d}
+.bigheart{font-size:44px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.16)}}
+.line{color:#d9aeca;font-size:24px;margin:25px}
+.tile{
+ padding:22px;margin:12px 0;border-radius:15px;
+ background:#ffffff09;border:1px solid #ffffff22;
+ cursor:pointer;transition:.3s;
+}
+.tile:hover{background:#ffffff18}
+.answer{display:none;color:#f1cee2;line-height:1.9;padding-top:12px}
+.tile.open .answer{display:block}
+#magic{
+ width:min(300px,80vw);height:10px;
+ border-radius:20px;background:#ffffff25;overflow:hidden;margin:20px
+}
+#magicfill{height:100%;width:0;background:#f3b6d3;transition:1s}
+.small{font-size:13px;color:#c6afc7}
+footer{font:10px Arial;letter-spacing:3px;color:#bba7bd;margin-top:35px}
+.fade{animation:appear 1.2s ease}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+
+<section id="start">
+ <div class="kicker">A little magic has found its way to you</div>
+ <div class="bigheart">✨</div>
+ <h1>In Every Little<br>Detail, It's You.</h1>
+ <p>A little story about a girl who probably doesn't realise just how many little things make her wonderful.</p>
+ <h2>For Avani ♡</h2>
+ <button onclick="go('intro')">Open your little world ✨</button>
+ <footer>MADE WITH A RIDICULOUS AMOUNT OF AFFECTION</footer>
+</section>
+
+<section id="intro" class="hidden">
+ <div class="kicker">A note before we begin</div>
+ <h2>Hi, beautiful.</h2>
+ <p>
+ Before you go any further, I need you to understand something.
+ This isn't a test, a question, or a message you need to figure out.
+ It's just a little collection of things I adore about you.
+ </p>
+ <p>
+ So get comfortable, take your time, and please allow yourself to smile a little.
+ </p>
+ <div class="line">♡ ✧ ♡</div>
+ <button onclick="go('you')">Tell me more...</button>
+</section>
+
+<section id="you" class="hidden">
+ <div class="kicker">Chapter 01 · The Avani effect</div>
+ <h2>It's the little things about you.</h2>
+ <p>Some things deserve to be appreciated more often. Tap to discover your evidence.</p>
+ <div class="panel">
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>That smile of yours 🌷</h3>
+   <div class="answer">There should honestly be a law against smiling that beautifully. The kind of smile that makes everything around it feel a little brighter.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>Your eyes ✨</h3>
+   <div class="answer">I don't think you understand how distracting those eyes can be. A whole conversation could be happening and I could still be wondering how someone has such beautiful eyes.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>Your beautiful mind 📚</h3>
+   <div class="answer">I love that there is so much more to you than what meets the eye. Your thoughts, curiosity, intelligence and the way you experience the world are special.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>Your expressions 🙈</h3>
+   <div class="answer">The little reactions, the unexpected laughter, the moments when you get excited. I wish I could collect all those expressions like little photographs.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>Your adorable weirdness 😂</h3>
+   <div class="answer">Please never become less of yourself. The silly, funny, spontaneous and wonderfully unpredictable parts are part of the magic too.</div>
+  </div>
+ </div>
+ <button onclick="go('memories')">Let's visit some memories</button>
+</section>
+
+<section id="memories" class="hidden">
+ <div class="kicker">Chapter 02 · Kept close</div>
+ <h2>Little moments, big feelings.</h2>
+ <p>Some memories don't need grand celebrations. Sometimes the smallest details stay the longest.</p>
+ <div class="panel">
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>December 7 · The beginning</h3>
+   <div class="answer">A little swipe, a conversation, and a beginning neither of us could fully know the meaning of yet.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>January 13 · Osteria</h3>
+   <div class="answer">Our first meeting. That lovely mixture of excitement and nervousness. A date that became a part of our story.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>January 24 · 8:15 PM ☕</h3>
+   <div class="answer">Starbucks. Three little words. A moment that still has a special place in my heart.</div>
+  </div>
+  <div class="tile" onclick="this.classList.toggle('open')">
+   <h3>That Poptates evening 🍟</h3>
+   <div class="answer">Your uncle's stories, the bike ride, those little moments of affection, sitting below your building, pav bhaji and fresh lime soda. If someone asked me what makes a memory beautiful, I'd think of moments like these.</div>
+  </div>
+ </div>
+ <p>Funny how a place can become special simply because of the person sitting across from you.</p>
+ <button onclick="go('magic')">A little magic, please ✨</button>
+</section>
+
+<section id="magic" class="hidden">
+ <div class="kicker">Chapter 03 · The wizarding department</div>
+ <div class="bigheart">⚡</div>
+ <h2>A tiny Hogwarts discovery.</h2>
+ <p>After extensive magical research, the department has reached a conclusion.</p>
+ <div class="panel">
+  <h2>Avani Joshi</h2>
+  <p>House: A little bit of every house.</p>
+  <p>Special ability: Making ordinary moments memorable.</p>
+  <p>Patronus: Probably something as lovely and spirited as her.</p>
+  <p>Known weakness: KitKat, Ferrero Rocher and a really good story.</p>
+  <p>Magical status: One of a kind.</p>
+ </div>
+ <p class="small">No sorting hat was harmed in the making of this discovery.</p>
+ <button onclick="go('chocolate')">I have another surprise 🍫</button>
+</section>
+
+<section id="chocolate" class="hidden">
+ <div class="kicker">Chapter 04 · Emergency happiness supply</div>
+ <h2>A very important question.</h2>
+ <div class="bigheart">🍫</div>
+ <p>If I could send you a KitKat right now, I would. But since this is a website, I have a tiny digital alternative.</p>
+ <div class="panel">
+  <h2>One KitKat-sized reminder:</h2>
+  <p>You deserve little treats, big dreams, random laughter, peaceful mornings and days that make you think, "Life is actually quite beautiful."</p>
+ </div>
+ <button onclick="go('reasons')">There is more, isn't there?</button>
+</section>
+
+<section id="reasons" class="hidden">
+ <div class="kicker">Chapter 05 · A little appreciation</div>
+ <h2>Things I hope you never forget.</h2>
+ <div class="panel">
+  <p>♡ You don't need to be perfect to be wonderful.</p>
+  <p>♡ You deserve to be listened to, not just heard.</p>
+  <p>♡ You deserve the kind of happiness that doesn't need explaining.</p>
+  <p>♡ You deserve to feel proud of the person you're becoming.</p>
+  <p>♡ Your dreams matter. Your happiness matters. You matter.</p>
+ </div>
+ <button onclick="go('letter')">I saved a letter for you 💌</button>
+</section>
+
+<section id="letter" class="hidden">
+ <div class="kicker">Chapter 06 · From my heart</div>
+ <h2>A letter for my favourite reader.</h2>
+ <div class="letter">
+  <p>Dear Avani,</p>
+  <p>
+  If you have made it this far, I hope you have smiled at least a few times.
+  I hope there has been a moment where you covered your face, laughed a little, or thought, "Oh my goodness, this boy!"
+  </p>
+  <p>
+  I wanted to make something that wasn't just about saying you're beautiful. Because although you really, really are, that is only one tiny part of what makes you special.
+  </p>
+  <p>
+  I admire your mind. I adore your expressions. I love the way you can get lost in a story, the little things that make you laugh, and the person you are when you're simply being yourself.
+  </p>
+  <p>
+  I remember our little moments. The places, the conversations, the laughter and even the details that might seem unimportant to someone else. They aren't unimportant to me.
+  </p>
+  <p>
+  And I hope you know that you never have to earn your right to be appreciated. You deserve lovely things simply because you are human, because you are you, and because your happiness matters.
+  </p>
+  <p>
+  I hope the world gives you reasons to laugh until your cheeks hurt. I hope your books are wonderful, your coffee is perfect, your dreams come true, and your heart finds plenty of peace.
+  </p>
+  <p>
+  Thank you for being a part of my story. There are some chapters I will always be glad I got to read.
+  </p>
+  <p>With a whole lot of affection,</p>
+  <h2>Your Booboo ♡</h2>
+ </div>
+ <button onclick="go('final')">One last little thing...</button>
+</section>
+
+<section id="final" class="hidden">
+ <div class="kicker">The final little discovery</div>
+ <div class="bigheart">🌙</div>
+ <h1>Hey, Avani.</h1>
+ <p>In a universe with billions of stars, millions of stories and endless possibilities, there is something wonderfully rare about getting to know another human being and discovering how many little details you can come to cherish.</p>
+ <h2>I'm glad I got to know yours.</h2>
+ <div class="line">♡ ✧ ♡</div>
+ <p>Keep being curious. Keep reading. Keep laughing. Keep being your wonderfully lovely self.</p>
+ <p>And whenever you forget how special you are, I hope you remember that there is a whole little universe here reminding you.</p>
+ <div class="bigheart">❤️</div>
+ <footer>CREATED WITH LOVE · JIGAR</footer>
+</section>
+
+<script>
+const sky=document.getElementById('sky');
+for(let i=0;i<110;i++){
+ let s=document.createElement('i');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.opacity=Math.random();
+ s.style.animationDelay=Math.random()*4+'s';
+ let z=Math.random()*3+1;
+ s.style.width=z+'px';s.style.height=z+'px';
+ sky.appendChild(s);
+}
+function go(id){
+ document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));
+ let s=document.getElementById(id);
+ s.classList.remove('hidden');
+ s.classList.remove('fade');
+ void s.offsetWidth;
+ s.classList.add('fade');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
