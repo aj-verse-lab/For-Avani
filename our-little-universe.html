@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ✨</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#090d20;color:#f7edf5;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:
+ radial-gradient(ellipse at 20% 20%,#34234c 0%,transparent 45%),
+ radial-gradient(ellipse at 80% 70%,#301b3d 0%,transparent 50%),
+ linear-gradient(160deg,#080d21,#17132d,#090d20);
+}
+.stars{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.star{
+ position:absolute;background:#fff;border-radius:50%;
+ animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.15}to{opacity:1}}
+section{
+ min-height:100vh;padding:85px 22px;
+ display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;
+}
+.hidden{display:none!important}
+.eyebrow{
+ font:10px Arial,sans-serif;letter-spacing:5px;
+ text-transform:uppercase;color:#c8a8dc;
+}
+h1{
+ font-size:clamp(44px,10vw,83px);
+ font-weight:normal;color:#f4d9ef;
+ margin:25px 0;line-height:1.12;
+}
+h2{
+ font-size:clamp(30px,7vw,47px);
+ color:#eecbe9;font-weight:normal;
+}
+p{
+ max-width:650px;font-size:18px;
+ line-height:2;color:#ded4e7;
+}
+button{
+ border:1px solid #d6b3dc;background:#ffffff0b;
+ color:#f9eafa;border-radius:35px;
+ padding:15px 27px;font-family:Georgia,serif;
+ font-size:15px;margin:18px 5px;cursor:pointer;
+ transition:.3s;
+}
+button:hover{background:#e9c9e9;color:#26172c;transform:translateY(-3px)}
+.card{
+ width:min(650px,100%);padding:30px 25px;
+ margin:17px 0;border:1px solid #ffffff22;
+ background:#ffffff09;border-radius:20px;
+ box-shadow:0 15px 50px #0003;
+}
+.letter{
+ text-align:left;background:#f2e6d9;color:#493847;
+ padding:35px 27px;border-radius:4px;
+ width:min(650px,100%);
+ box-shadow:0 20px 70px #0005;
+}
+.letter p{color:#594858;font-size:17px;line-height:2}
+.letter h2{color:#674968;font-size:30px}
+.heart{font-size:38px;margin:20px;animation:heartbeat 2s infinite}
+@keyframes heartbeat{50%{transform:scale(1.16)}}
+.divider{color:#b89acb;font-size:25px;margin:30px}
+.memory{
+ cursor:pointer;padding:22px;
+ border:1px solid #ffffff20;border-radius:15px;
+ margin:12px 0;background:#ffffff08;
+ transition:.3s;
+}
+.memory:hover{background:#ffffff14}
+.answer{display:none;color:#e6cce9;line-height:1.9;margin-top:15px}
+.memory.open .answer{display:block}
+footer{font:11px Arial;color:#a998b6;letter-spacing:2px;margin-top:35px}
+.fade{animation:fade 1.4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<section id="opening">
+ <div class="eyebrow">Somewhere between memories and stars</div>
+ <div class="heart">✧</div>
+ <h1>Our Little<br>Universe</h1>
+ <p>There are some things that cannot be measured in time, distance or words.</p>
+ <p>Some things are simply felt.</p>
+ <button onclick="go('beginning')">Enter our little universe ✨</button>
+ <footer>A LITTLE SOMETHING FROM YOUR BOOBOO</footer>
+</section>
+
+<section id="beginning" class="hidden fade">
+ <div class="eyebrow">Chapter one · A thought</div>
+ <h2>Dear Avani,</h2>
+ <p>
+ I don't know when you'll be reading this, or what kind of day you'll be having.
+ But I wanted to create a little place where you could find some warmth whenever you happened to visit.
+ </p>
+ <p>
+ Not a place that asks you for anything.
+ Not a place that expects anything.
+ Just a place filled with words I wanted you to know.
+ </p>
+ <div class="divider">✧ · ♡ · ✧</div>
+ <p>Because some people leave beautiful little imprints on our hearts, and you have certainly left yours.</p>
+ <button onclick="go('memories')">Turn the next page</button>
+</section>
+
+<section id="memories" class="hidden fade">
+ <div class="eyebrow">Chapter two · Little things</div>
+ <h2>Some moments stay.</h2>
+ <p>Not because they were extraordinary to the rest of the world, but because they meant something to us.</p>
+
+ <div class="card">
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>☕ The little beginnings</h3>
+   <div class="answer">A meeting, a conversation, the nervous excitement, and the beautiful possibility of getting to know someone who would become so special.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>♡ January 24</h3>
+   <div class="answer">That Starbucks evening at 8:15. Three little words, a thousand feelings, and a moment that became a memory I still hold close.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>🍟 That Poptates day</h3>
+   <div class="answer">The stories, the bike ride, the little moments of affection, sitting below your building, pav bhaji and fresh lime soda. The simplest details sometimes become the most precious ones.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>✨ The ordinary magic</h3>
+   <div class="answer">The conversations, the laughter, the silly moments and all those little things that never needed a special occasion to become special.</div>
+  </div>
+ </div>
+ <p>Some memories don't need a calendar reminder. The heart remembers them quietly.</p>
+ <button onclick="go('letterone')">There's something I want to say</button>
+</section>
+
+<section id="letterone" class="hidden fade">
+ <div class="eyebrow">Chapter three · An honest letter</div>
+ <h2>If I could tell you one thing...</h2>
+ <div class="letter">
+  <p>My dearest Avani,</p>
+  <p>
+  I hope you never look at yourself through the harshest lens on the days when you don't feel your best.
+  </p>
+  <p>
+  I hope you know how much beauty there is in the person you are. Not just the smile everyone notices, but the mind behind it, the stories you carry, the dreams you have, and the little details that make you uniquely you.
+  </p>
+  <p>
+  I hope you never feel that you have to be perfect to deserve wonderful things. You deserve kindness on ordinary days, patience on difficult days, laughter on unexpected days and peace on the days when everything feels a little too much.
+  </p>
+  <p>
+  Knowing you has given me memories I genuinely treasure. And whatever life looks like from here, I will always be grateful that our paths crossed.
+  </p>
+  <p>With a very full heart,<br>Someone who thinks the world of you.</p>
+ </div>
+ <button onclick="go('wishes')">One more little chapter</button>
+</section>
+
+<section id="wishes" class="hidden fade">
+ <div class="eyebrow">Chapter four · For your tomorrow</div>
+ <h2>Things I wish for you.</h2>
+ <p>Not just today. Not just when things are easy. Always.</p>
+ <div class="card">
+  <p>🌷 May you always find reasons to smile, even on the most unexpected days.</p>
+  <p>🌙 May your mind find quiet when the world becomes too loud.</p>
+  <p>📚 May you read stories that make you forget the world and discover parts of yourself you never knew.</p>
+  <p>✨ May every dream you secretly carry find its way into reality.</p>
+  <p>☀️ May you always be surrounded by people who see your worth and treat your heart gently.</p>
+  <p>🦋 And may you never lose that beautiful little spark that makes you, you.</p>
+ </div>
+ <button onclick="go('envelope')">Open the final envelope 💌</button>
+</section>
+
+<section id="envelope" class="hidden fade">
+ <div class="eyebrow">Chapter five · A little keepsake</div>
+ <div class="heart">💌</div>
+ <h2>One last letter.</h2>
+ <p>Some words are better read slowly.</p>
+ <button onclick="go('finalletter')">Open with love</button>
+</section>
+
+<section id="finalletter" class="hidden fade">
+ <div class="eyebrow">A letter from Jigar</div>
+ <div class="letter">
+  <p>Avani,</p>
+  <p>
+  If there is one thing I hope you take away from this little universe, it is this:
+  </p>
+  <p>
+  You are worthy of being celebrated. You are worthy of beautiful words, thoughtful gestures, genuine laughter and a life that feels like yours.
+  </p>
+  <p>
+  I made this because sometimes a simple message feels too small for everything a heart wants to express.
+  </p>
+  <p>
+  I wanted to give you something you could open, explore, smile at and perhaps keep as a little reminder that you have been appreciated in ways words don't always manage to capture.
+  </p>
+  <p>
+  Thank you for the memories. Thank you for the laughter. Thank you for the little moments that became big in my heart.
+  </p>
+  <p>
+  I hope life is gentle with you, that happiness finds you in unexpected places, and that you never run out of reasons to believe in beautiful things.
+  </p>
+  <p>
+  No reply is needed. No words are expected. I simply wanted you to have this.
+  </p>
+  <p>With warmth, always,</p>
+  <h2>Your Booboo ♡</h2>
+ </div>
+ <div class="heart">✧</div>
+ <h2>Somewhere, in this enormous universe...</h2>
+ <p>I'm glad our little stories crossed paths.</p>
+ <footer>THE END OF THIS LITTLE PAGE. NOT THE END OF ITS MEANING.</footer>
+</section>
+
+<script>
+const starBox=document.getElementById('stars');
+for(let i=0;i<100;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ let size=Math.random()*2.5+1;
+ s.style.width=size+'px';
+ s.style.height=size+'px';
+ s.style.animationDelay=Math.random()*4+'s';
+ starBox.appendChild(s);
+}
+function go(id){
+ document.querySelectorAll('section').forEach(x=>x.classList.add('hidden'));
+ const next=document.getElementById(id);
+ next.classList.remove('hidden');
+ next.classList.remove('fade');
+ void next.offsetWidth;
+ next.classList.add('fade');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+</script>
+</body>
+</html>
