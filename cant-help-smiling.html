@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Can't Help Smiling Because of You ♡</title>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;background:#100e19;color:#f8e9e9;
+ font-family:Georgia,serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 50% 20%,#674052 0%,transparent 45%),
+ radial-gradient(circle at 10% 90%,#30243d,transparent 45%),
+ linear-gradient(150deg,#100e19,#251a2a,#0b1020);
+}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff5dc;border-radius:50%;animation:twinkle 3s infinite alternate}
+@keyframes twinkle{to{opacity:.12;transform:scale(.5)}}
+section{
+ min-height:100vh;padding:70px 22px;
+ display:flex;flex-direction:column;justify-content:center;
+ align-items:center;text-align:center;
+}
+.hidden{display:none!important}
+.fade{animation:fade 1.4s ease}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.tag{font:10px Arial;letter-spacing:5px;text-transform:uppercase;color:#dcb7c7}
+h1{font-size:clamp(42px,10vw,82px);font-weight:normal;line-height:1.12;color:#ffe0e7}
+h2{font-size:clamp(29px,7vw,44px);font-weight:normal;color:#f5cbd9}
+p{font-size:18px;line-height:1.95;color:#e9dce5;max-width:650px}
+button{
+ background:#edc5d2;color:#3a2230;border:0;border-radius:35px;
+ padding:15px 27px;margin:15px 5px;cursor:pointer;
+ font:15px Georgia;transition:.3s;
+}
+button:hover{transform:translateY(-3px);background:#ffe5ed}
+.card{
+ width:min(650px,100%);padding:28px 24px;margin:15px 0;
+ border:1px solid #ffffff25;border-radius:20px;
+ background:#ffffff0a;box-shadow:0 15px 50px #0003;
+}
+.letter{
+ width:min(650px,100%);background:#f3e6d9;color:#58404a;
+ padding:35px 26px;text-align:left;box-shadow:0 20px 60px #0005;
+}
+.letter p{color:#5b4852;font-size:17px;line-height:2}
+.letter h2{color:#87566b}
+.moon{
+ width:125px;height:125px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff8e8,#f5d9c1 45%,#c69ba8);
+ box-shadow:0 0 50px #f8d6d588,0 0 110px #f8d6d533;
+ margin:35px;animation:glow 4s infinite alternate;
+}
+@keyframes glow{to{box-shadow:0 0 80px #f8d6d5aa,0 0 140px #f8d6d566}}
+.heart{font-size:42px;animation:pulse 2s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.music{
+ width:min(420px,95%);padding:23px;
+ border:1px solid #ffffff30;border-radius:20px;
+ background:#ffffff0b;
+}
+.music button{margin:10px}
+.music small{display:block;color:#cbb6c7;line-height:1.8}
+input[type=range]{width:90%;accent-color:#f1c2d3}
+.memory{
+ border:1px solid #ffffff25;padding:20px;margin:12px 0;
+ border-radius:15px;cursor:pointer;background:#ffffff08;
+}
+.answer{display:none;color:#f1cadb;line-height:1.9;padding-top:10px}
+.memory.open .answer{display:block}
+footer{font:10px Arial;letter-spacing:3px;color:#bca8b8;margin-top:35px}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<!-- Add your licensed music file at music/love-song.mp3 -->
+<audio id="song" loop preload="none">
+ <source src="music/love-song.mp3" type="audio/mpeg">
+</audio>
+
+<section id="home">
+ <div class="tag">A little love story under the moonlight</div>
+ <div class="moon"></div>
+ <h1>Can't Help<br>Smiling Because<br>of You.</h1>
+ <p>For the girl who makes even the simplest thoughts feel a little more beautiful.</p>
+ <h2>Avani ♡</h2>
+ <button onclick="start()">Enter our little world ✨</button>
+ <footer>ONE GIRL · A MILLION LITTLE FEELINGS</footer>
+</section>
+
+<section id="intro" class="hidden">
+ <div class="tag">A little moment of magic</div>
+ <h2>Hey, beautiful.</h2>
+ <p>Before you go any further, get comfortable.</p>
+ <p>Imagine a quiet evening, a beautiful sky, your favourite song playing softly and absolutely no rush to be anywhere.</p>
+ <p>That's the feeling I wanted this little place to have.</p>
+ <div class="heart">♡</div>
+ <button onclick="go('music')">Let's set the mood 🎵</button>
+</section>
+
+<section id="music" class="hidden">
+ <div class="tag">Chapter 01 · A little melody</div>
+ <h2>Some songs feel like memories.</h2>
+ <p>And some melodies make you think of someone without even trying.</p>
+ <div class="music">
+  <div class="heart">♫</div>
+  <h3>A little melody for you</h3>
+  <small>Play the music when you're ready. Let it accompany your little journey.</small>
+  <button onclick="toggleMusic()" id="play">▶ Play music</button>
+  <button onclick="stopMusic()">■ Stop</button>
+  <input id="volume" type="range" min="0" max="1" step="0.05" value="0.5">
+  <small id="musicStatus">Waiting for your melody...</small>
+ </div>
+ <p class="small">The music is optional. The words are here either way.</p>
+ <button onclick="go('chapter2')">Turn the page ♡</button>
+</section>
+
+<section id="chapter2" class="hidden">
+ <div class="tag">Chapter 02 · The little things</div>
+ <h2>Do you know what I notice?</h2>
+ <p>Not just the obvious things. The little things too.</p>
+ <div class="card">
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>Your smile 🌷</h3>
+   <div class="answer">That smile deserves its own little universe. I hope you never run out of reasons to wear it.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>Your eyes ✨</h3>
+   <div class="answer">Beautiful enough to distract someone from whatever they were saying. Yes, I'm talking about you.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>Your mind 📚</h3>
+   <div class="answer">I love that you have your own thoughts, ideas, curiosity and an entire world inside your head.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>Your little expressions 🙈</h3>
+   <div class="answer">The ones you make without realising. The ones that deserve to be captured and kept forever.</div>
+  </div>
+ </div>
+ <button onclick="go('chapter3')">Take me to the memories</button>
+</section>
+
+<section id="chapter3" class="hidden">
+ <div class="tag">Chapter 03 · Our little memories</div>
+ <h2>Some moments are worth keeping.</h2>
+ <p>Open each little memory.</p>
+ <div class="card">
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>December 7 · The beginning</h3>
+   <div class="answer">A conversation that started a story. Sometimes beginnings are much more beautiful than we realise at the time.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>January 13 · Osteria</h3>
+   <div class="answer">Our first meeting. That lovely excitement of finally meeting the person behind all those conversations.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>January 24 · 8:15 PM</h3>
+   <div class="answer">Starbucks. Three little words. A memory that still feels warm when I think about it.</div>
+  </div>
+  <div class="memory" onclick="this.classList.toggle('open')">
+   <h3>That Poptates evening</h3>
+   <div class="answer">The stories, the bike ride, sitting below your building, pav bhaji and fresh lime soda. A collection of little things that became a lovely memory.</div>
+  </div>
+ </div>
+ <button onclick="go('chapter4')">There's something else...</button>
+</section>
+
+<section id="chapter4" class="hidden">
+ <div class="tag">Chapter 04 · A little wish</div>
+ <h2>If I could wish you anything...</h2>
+ <div class="card">
+  <p>I'd wish you mornings that begin with excitement.</p>
+  <p>Books that make you forget the time.</p>
+  <p>Dreams that become real.</p>
+  <p>People who understand your silences.</p>
+  <p>Laughter that makes your cheeks hurt.</p>
+  <p>And happiness that finds you even on ordinary Tuesdays.</p>
+ </div>
+ <p>Most of all, I hope you always remember how much you deserve beautiful things.</p>
+ <button onclick="go('letter')">A letter, just for you 💌</button>
+</section>
+
+<section id="letter" class="hidden">
+ <div class="tag">Chapter 05 · Read slowly</div>
+ <h2>My dearest Avani,</h2>
+ <div class="letter">
+  <p>There is something I have always wanted you to understand.</p>
+  <p>
+  You don't have to do anything extraordinary to be special. You don't have to be the happiest person in the room, say the perfect thing or have everything figured out.
+  </p>
+  <p>
+  You are already someone worth appreciating, simply in the way you exist. Your smile, your intelligence, your curiosity, your little quirks and your beautiful individuality.
+  </p>
+  <p>
+  Sometimes I think about our memories and realise how many little details I still remember. The places, the conversations, the food, the silly moments. They may have looked ordinary from the outside, but they mean something to me.
+  </p>
+  <p>
+  If I could give you one thing, it would be the ability to see yourself on a day when you feel completely wonderful. I wish you could see how much there is to admire about you.
+  </p>
+  <p>
+  I hope you keep finding magic in books, happiness in little surprises, excitement in new adventures and peace in the quiet moments.
+  </p>
+  <p>
+  And if this little page makes you smile, then I'm very happy I made it.
+  </p>
+  <p>With all my affection,</p>
+  <h2>Your Booboo ♡</h2>
+ </div>
+ <button onclick="go('final')">One last thing...</button>
+</section>
+
+<section id="final" class="hidden">
+ <div class="tag">Under the same beautiful sky</div>
+ <div class="moon"></div>
+ <h1>Somewhere,<br>you are smiling.</h1>
+ <p>And I hope that smile stays with you long after you've closed this page.</p>
+ <h2>Keep being you, Avani.</h2>
+ <div class="heart">♡</div>
+ <p>Thank you for being a beautiful chapter in my life.</p>
+ <footer>MADE WITH LOVE · JIGAR</footer>
+</section>
+
+<script>
+const sky=document.getElementById('stars');
+for(let i=0;i<110;i++){
+ const s=document.createElement('span');
+ s.className='star';
+ s.style.left=Math.random()*100+'%';
+ s.style.top=Math.random()*100+'%';
+ s.style.animationDelay=Math.random()*4+'s';
+ const n=Math.random()*3+1;
+ s.style.width=n+'px';s.style.height=n+'px';
+ sky.appendChild(s);
+}
+const song=document.getElementById('song');
+const play=document.getElementById('play');
+song.volume=.5;
+document.getElementById('volume').addEventListener('input',e=>{
+ song.volume=Number(e.target.value);
+});
+function start(){go('intro')}
+function go(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+ const x=document.getElementById(id);
+ x.classList.remove('hidden');
+ x.classList.remove('fade');
+ void x.offsetWidth;
+ x.classList.add('fade');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+async function toggleMusic(){
+ if(song.paused){
+  try{
+   await song.play();
+   play.textContent='Ⅱ Pause music';
+   document.getElementById('musicStatus').textContent='Your melody is playing ♡';
+  }catch(e){
+   document.getElementById('musicStatus').textContent='Please add your music file to the music folder first.';
+  }
+ }else{
+  song.pause();
+  play.textContent='▶ Play music';
+ }
+}
+function stopMusic(){
+ song.pause();
+ song.currentTime=0;
+ play.textContent='▶ Play music';
+ document.getElementById('musicStatus').textContent='Music stopped.';
+}
+</script>
+</body>
+</html>
