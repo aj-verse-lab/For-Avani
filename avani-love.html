@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Blush Department ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ color:#fff0f3;
+ background:radial-gradient(circle at top,#63243e,#210e20 65%,#100912);
+ min-height:100vh;
+ overflow-x:hidden;
+}
+section{
+ min-height:100vh;
+ padding:65px 22px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+h1{font-size:clamp(40px,9vw,76px);margin:15px 0;color:#ffd6df}
+h2{font-size:clamp(28px,6vw,42px);color:#ffd6df}
+p{font-size:18px;line-height:1.8;max-width:650px}
+.small{letter-spacing:4px;text-transform:uppercase;font:11px Arial;color:#e7a9bd}
+button{
+ background:#f6b6c8;color:#42162b;border:0;
+ border-radius:30px;padding:15px 27px;
+ font-size:15px;cursor:pointer;margin:12px;
+ transition:.3s;
+}
+button:hover{transform:scale(1.06);background:#ffe0e8}
+.card{
+ max-width:650px;width:100%;padding:30px 23px;
+ margin:13px auto;border:1px solid #ffffff25;
+ background:#ffffff0c;border-radius:22px;
+ box-shadow:0 12px 40px #0003;
+}
+.hidden{display:none}
+.heart{font-size:42px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+.floating{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:floatUp 8s linear forwards;opacity:.65;
+}
+@keyframes floatUp{
+ to{transform:translateY(-110vh) rotate(30deg);opacity:0}
+}
+#meter{
+ width:min(330px,85vw);height:15px;
+ border-radius:20px;background:#ffffff25;
+ overflow:hidden;margin:25px auto;
+}
+#fill{height:100%;width:0;background:#ff9db9;transition:width 1s}
+footer{font:12px Arial;color:#d8a4b4;margin-top:35px}
+</style>
+</head>
+<body>
+
+<section id="home">
+<div class="small">A highly unofficial investigation</div>
+<div class="heart">💗</div>
+<h1>The Blush Department</h1>
+<p>Specially created for one girl who has absolutely no idea how adorable she is.</p>
+<p><i>Subject: Avani Joshi</i></p>
+<button onclick="show('intro')">Enter at your own risk 💌</button>
+<footer>Warning: Excessive smiling may occur.</footer>
+</section>
+
+<section id="intro" class="hidden">
+<div class="small">Case file 001</div>
+<h2>Hello, pretty girl.</h2>
+<p>Welcome to the department responsible for investigating one very serious matter.</p>
+<div class="card">
+<h2>How can someone be this cute without even trying?</h2>
+<p>We have conducted extensive research. Unfortunately, the results are inconclusive. You're simply unfairly adorable.</p>
+</div>
+<button onclick="show('reasons')">Proceed with investigation</button>
+</section>
+
+<section id="reasons" class="hidden">
+<div class="small">Exhibit A</div>
+<h2>Things you do without realising</h2>
+<p>Tap each little discovery. The evidence is overwhelming.</p>
+
+<div class="card">
+<button onclick="reveal('r1')">Your smile 😊</button>
+<p id="r1" class="hidden">That smile could turn the most ordinary moment into someone's favourite memory.</p>
+</div>
+<div class="card">
+<button onclick="reveal('r2')">The way you talk 💬</button>
+<p id="r2" class="hidden">You could tell me the most random story in the world and I'd still want to hear every single word.</p>
+</div>
+<div class="card">
+<button onclick="reveal('r3')">Your little expressions 🙈</button>
+<p id="r3" class="hidden">Every expression deserves its own photograph. Especially the ones you make when you're pretending not to blush.</p>
+</div>
+<div class="card">
+<button onclick="reveal('r4')">That beautiful mind 🧠</button>
+<p id="r4" class="hidden">Your thoughts, curiosity and the way you see the world are every bit as lovely as your face.</p>
+</div>
+<button onclick="show('meterPage')">Next little surprise ❤️</button>
+</section>
+
+<section id="meterPage" class="hidden">
+<div class="small">Scientific results</div>
+<h2>Official blush assessment</h2>
+<p>How much blushing has happened so far?</p>
+<div id="meter"><div id="fill"></div></div>
+<h2 id="score">0%</h2>
+<button onclick="increase()">I am not blushing!</button>
+<p id="meterText">The department remains suspicious.</p>
+<button onclick="show('letter')">I want my secret letter 💌</button>
+</section>
+
+<section id="letter" class="hidden">
+<div class="small">Confidential correspondence</div>
+<h2>A letter for you</h2>
+<div class="card">
+<p>Dear Avani,</p>
+<p>I wonder if you realise how lovely you are.</p>
+<p>Not just in the obvious ways, although honestly, your smile deserves an entire appreciation committee of its own.</p>
+<p>It's also in the little things. Your laughter, your stories, your expressions, your curiosity, and the way you can make a simple conversation feel special.</p>
+<p>There are a thousand things I could say about you, and somehow words still feel a little too small.</p>
+<p>I hope you never forget that you deserve kindness, happiness, beautiful surprises and all the little moments that make life feel magical.</p>
+<p>And if this little page managed to put even a tiny smile on your face, then its mission is accomplished.</p>
+<p>With a ridiculously big smile,</p>
+<h2>Your Booboo ❤️</h2>
+</div>
+<button onclick="show('finale')">One last thing...</button>
+</section>
+
+<section id="finale" class="hidden">
+<div class="heart">💗</div>
+<div class="small">Final department announcement</div>
+<h1>You're the plot twist.</h1>
+<p>Someone could spend an entire day trying to find the prettiest thing in the world.</p>
+<p>Meanwhile, I already know where I'd look.</p>
+<h2>Right at you, pretty girl. ❤️</h2>
+<p>Stay lovely. Stay curious. Keep smiling.</p>
+<p>And please stop being this adorable. Some of us are trying to function. 😂</p>
+<div class="heart">💌</div>
+<footer>Case closed. Affection levels remain unusually high.</footer>
+</section>
+
+<script>
+let current=0;
+function show(id){
+ document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function reveal(id){
+ document.getElementById(id).classList.toggle('hidden');
+}
+function increase(){
+ current=Math.min(100,current+20);
+ document.getElementById('fill').style.width=current+'%';
+ document.getElementById('score').textContent=current+'%';
+ const messages=[
+ 'The department remains suspicious.',
+ 'A tiny smile has been detected.',
+ 'Blushing indicators are rising.',
+ 'We believe we have our answer.',
+ 'CASE CLOSED. YOU ARE BLUSHING. 🙈'
+ ];
+ document.getElementById('meterText').textContent=messages[current/20-1];
+}
+setInterval(()=>{
+ const el=document.createElement('div');
+ el.className='floating';
+ el.textContent=['♡','♥','✧','💕'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(15+Math.random()*20)+'px';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),8000);
+},900);
+</script>
+</body>
+</html>
