@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Avani Archives 🤍</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #100b12;
+  color: #f9eee9;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 15% 20%, #54263855, transparent 35%),
+    radial-gradient(circle at 85% 75%, #67452b33, transparent 35%);
+  pointer-events: none;
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  color: #f4d9b8;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: .9; transform: scale(1.3); }
+}
+
+header {
+  padding: 25px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff18;
+  position: relative;
+  z-index: 2;
+}
+
+.logo {
+  font-size: 15px;
+  letter-spacing: 4px;
+  color: #e6bd9d;
+}
+
+.menu {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c8b6b7;
+}
+
+.hero {
+  min-height: 85vh;
+  padding: 70px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #d8a88d;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 9vw, 82px);
+  font-weight: normal;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  color: #d9a7a9;
+  font-style: italic;
+}
+
+.subtitle {
+  max-width: 440px;
+  color: #c8b7ba;
+  line-height: 2;
+  font-size: 15px;
+  margin-top: 25px;
+}
+
+.enter {
+  margin-top: 35px;
+  padding: 15px 35px;
+  border: 1px solid #d5a69a;
+  color: #f7e8df;
+  background: transparent;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.enter:hover {
+  background: #d5a69a;
+  color: #160e14;
+}
+
+.heart {
+  font-size: 30px;
+  color: #d9a7a9;
+  margin-bottom: 25px;
+  animation: heartbeat 2.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.17); }
+}
+
+.gallery {
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 55px 7%;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.intro h2 {
+  font-size: 34px;
+  font-weight: normal;
+}
+
+.intro p {
+  color: #bbaeb2;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.section-title {
+  font-size: 19px;
+  font-weight: normal;
+  margin: 55px 0 22px;
+  color: #ead0bd;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  min-height: 225px;
+  padding: 25px 20px;
+  background: linear-gradient(145deg, #34212b, #1b151e);
+  border: 1px solid #ffffff18;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: .4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::after {
+  content: "♡";
+  position: absolute;
+  right: 15px;
+  top: 8px;
+  font-size: 55px;
+  color: #ffffff0b;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #d5a69a;
+  background: linear-gradient(145deg, #57303d, #211620);
+}
+
+.number {
+  color: #d9a7a9;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.card h3 {
+  font-size: 21px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+.card p {
+  color: #c8b5b8;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.open {
+  color: #e5bba5;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #08060bee;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+
+.letter {
+  width: 100%;
+  max-width: 540px;
+  padding: 40px 30px;
+  border: 1px solid #b88c83;
+  background: linear-gradient(145deg, #2a1b24, #17121b);
+  text-align: center;
+  border-radius: 5px;
+  max-height: 85vh;
+  overflow-y: auto;
+  animation: appear .6s ease;
+}
+
+.letter .symbol {
+  font-size: 35px;
+  color: #dba9a7;
+  margin-bottom: 20px;
+}
+
+.letter h2 {
+  font-weight: normal;
+  font-size: 26px;
+  color: #e8c7b6;
+}
+
+.letter-content {
+  font-size: 15px;
+  line-height: 2.1;
+  color: #e4d6d3;
+  white-space: pre-line;
+  margin: 25px 0;
+}
+
+.close {
+  padding: 12px 28px;
+  border: 1px solid #c89b91;
+  background: transparent;
+  color: #f5e4df;
+  cursor: pointer;
+  letter-spacing: 2px;
+}
+
+.closing {
+  text-align: center;
+  padding: 110px 20px;
+  line-height: 2;
+  color: #cdb9b7;
+}
+
+.closing h2 {
+  font-size: 32px;
+  font-weight: normal;
+  color: #e9c6b8;
+}
+
+@media(max-width: 700px) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .card {
+    min-height: 205px;
+    padding: 17px;
+  }
+
+  .card h3 {
+    font-size: 17px;
+  }
+
+  .hero {
+    min-height: 80vh;
+  }
+}
+
+@media(max-width: 390px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<header>
+  <div class="logo">THE ARCHIVES</div>
+  <div class="menu">A COLLECTION OF LITTLE THINGS ♡</div>
+</header>
+
+<section class="hero" id="hero">
+  <div class="heart">♡</div>
+  <div class="eyebrow">A VERY PERSONAL COLLECTION</div>
+
+  <h1>The Avani<br><span>Archives.</span></h1>
+
+  <p class="subtitle">
+    Some things are too beautiful to leave
+    scattered across conversations and memories.
+    So I made you a little place of your own.
+  </p>
+
+  <button class="enter" onclick="enterGallery()">
+    ENTER YOUR LITTLE WORLD
+  </button>
+</section>
+
+<main class="gallery" id="gallery">
+
+  <div class="intro">
+    <div class="eyebrow">WELCOME TO YOUR COLLECTION</div>
+    <h2>Dear Avani,</h2>
+    <p>
+      This isn't a collection of perfect moments.<br>
+      It's a collection of little things worth remembering.<br>
+      Take your time. Open whatever catches your eye. 🤍
+    </p>
+  </div>
+
+  <h3 class="section-title">01. The girl behind the smile</h3>
+
+  <div class="cards">
+
+    <div class="card" onclick="openLetter(0)">
+      <div class="number">EXHIBIT 001</div>
+      <div>
+        <h3>Your beautiful little world</h3>
+        <p>The things that make you, you.</p>
+      </div>
+      <div class="open">OPEN LETTER ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(1)">
+      <div class="number">EXHIBIT 002</div>
+      <div>
+        <h3>Your smile</h3>
+        <p>A little thing with a big effect.</p>
+      </div>
+      <div class="open">OPEN LETTER ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(2)">
+      <div class="number">EXHIBIT 003</div>
+      <div>
+        <h3>The things you say</h3>
+        <p>Conversations I remember.</p>
+      </div>
+      <div class="open">OPEN LETTER ↗</div>
+    </div>
+
+  </div>
+
+  <h3 class="section-title">02. Little moments, big memories</h3>
+
+  <div class="cards">
+
+    <div class="card" onclick="openLetter(3)">
+      <div class="number">MEMORY 004</div>
+      <div>
+        <h3>Poptates & us</h3>
+        <p>One evening worth keeping.</p>
+      </div>
+      <div class="open">REVISIT MEMORY ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(4)">
+      <div class="number">MEMORY 005</div>
+      <div>
+        <h3>That little bike ride</h3>
+        <p>Some moments need no explanation.</p>
+      </div>
+      <div class="open">REVISIT MEMORY ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(5)">
+      <div class="number">MEMORY 006</div>
+      <div>
+        <h3>The pav bhaji chapter</h3>
+        <p>Ordinary things, unforgettable company.</p>
+      </div>
+      <div class="open">REVISIT MEMORY ↗</div>
+    </div>
+
+  </div>
+
+  <h3 class="section-title">03. A little something for you</h3>
+
+  <div class="cards">
+
+    <div class="card" onclick="openLetter(6)">
+      <div class="number">PRIVATE LETTER 007</div>
+      <div>
+        <h3>On difficult days</h3>
+        <p>A reminder to be gentle with yourself.</p>
+      </div>
+      <div class="open">OPEN LETTER ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(7)">
+      <div class="number">PRIVATE LETTER 008</div>
+      <div>
+        <h3>A little daydream</h3>
+        <p>One imaginary day, just for fun.</p>
+      </div>
+      <div class="open">OPEN LETTER ↗</div>
+    </div>
+
+    <div class="card" onclick="openLetter(8)">
+      <div class="number">FINAL EXHIBIT 009</div>
+      <div>
+        <h3>One last envelope</h3>
+        <p>Something I wanted you to know.</p>
+      </div>
+      <div class="open">OPEN ENVELOPE ↗</div>
+    </div>
+
+  </div>
+
+  <div class="closing">
+    <div style="font-size:35px;color:#dba9a7">♡</div>
+    <h2>Some things deserve<br>their own little place.</h2>
+    And you deserved this one.
+    <p style="margin-top:35px;color:#d9a7a9">
+      Made with affection, just for you.
+    </p>
+  </div>
+
+</main>
+
+<div class="modal" id="modal">
+  <div class="letter">
+    <div class="symbol">♡</div>
+    <div class="eyebrow" id="letterNumber">A LITTLE LETTER</div>
+    <h2 id="letterTitle"></h2>
+    <div class="letter-content" id="letterContent"></div>
+    <button class="close" onclick="closeLetter()">BACK TO THE ARCHIVES</button>
+  </div>
+</div>
+
+<script>
+
+const letters = [
+
+{
+title: "Your beautiful little world",
+content: `Avani,
+
+I hope you never underestimate the person you are.
+
+There is so much more to you than what people get to see at first.
+
+Your expressions, your stories, your little reactions, your sense of humour, and the way you get excited about things you love.
+
+I hope you always have reasons to smile, things to look forward to, and people who appreciate all the little pieces that make you who you are.
+
+Never feel that you need to become someone else to be wonderful.
+
+You already have your own kind of magic.`
+},
+
+{
+title: "Your smile",
+content: `I don't think you realise how easily your smile can change the atmosphere around you.
+
+Sometimes it is the biggest smile.
+
+Sometimes it is that tiny smile you try to hide.
+
+Sometimes it comes in the middle of a completely random conversation.
+
+And somehow, those are the moments that stay.
+
+I hope you get a thousand reasons to smile today.
+
+And I hope you never run out of that beautiful little spark.`
+},
+
+{
+title: "The things you say",
+content: `One thing I genuinely enjoy is listening to you talk.
+
+Your stories, your expressions, the details you remember, and the way one story somehow becomes five more.
+
+I love the random conversations just as much as the meaningful ones.
+
+I hope you never stop sharing your thoughts, your silly observations, your exciting news and even the most ordinary details of your day.
+
+There is something lovely about being able to talk without having to plan what comes next.`
+},
+
+{
+title: "Poptates & us",
+content: `I still remember that evening.
+
+The stories about uncle, the laughter, the conversations and the way you narrated everything.
+
+I remember sitting with you and feeling how lovely it is when someone shares little pieces of their world with you.
+
+It wasn't about the restaurant.
+
+It was about the company.
+
+Sometimes the best memories are made without any extraordinary plans.
+
+Just two people, good conversations and a little extra time together.`
+},
+
+{
+title: "That little bike ride",
+content: `Some moments are difficult to put into words.
+
+That bike ride is one of them.
+
+The breeze, the road, having you behind me, and those little moments of affection.
+
+I remember how special and intimate that entire experience felt.
+
+It is funny how a simple ride can become a memory you return to.
+
+If photographs could capture feelings, I wish I had one that captured exactly how that moment felt.`
+},
+
+{
+title: "The pav bhaji chapter",
+content: `A little pav bhaji.
+
+A fresh lime soda.
+
+Sitting below your building.
+
+More conversations than we probably planned.
+
+And somehow, not wanting the evening to end.
+
+I love how ordinary things can become lovely memories when you share them with someone.
+
+This chapter will always remind me that happiness doesn't need elaborate plans.
+
+Sometimes it just needs good company.`
+},
+
+{
+title: "On difficult days",
+content: `Hey Avani,
+
+If today has been a little too much, please remember something.
+
+You are allowed to be tired.
+
+You are allowed to have unproductive days.
+
+You are allowed to say that you need a break.
+
+You don't have to have everything figured out.
+
+Please remember to eat, drink some water, breathe and give yourself the same kindness you so easily deserve.
+
+You are a person, not a machine.
+
+And you deserve softness too.`
+},
+
+{
+title: "A little daydream",
+content: `Imagine a completely free day.
+
+No deadlines.
+
+No urgent calls.
+
+No checking the clock.
+
+Just a relaxed morning, coffee, something delicious to eat, random conversations and unnecessary laughter.
+
+Maybe a long drive.
+
+Maybe a little walk.
+
+Maybe sitting somewhere and talking about absolutely nothing.
+
+And somewhere in between, realising that the best part of the day was simply having nowhere else to be.
+
+A little daydream worth smiling about.`
+},
+
+{
+title: "One last envelope",
+content: `Avani,
+
+I wanted to make something different for you.
+
+Not because there is a special occasion.
+
+Not because there needs to be a reason to say something nice.
+
+But because sometimes people deserve to be reminded that they matter.
+
+Thank you for the conversations, the laughter, the memories and the little moments that found a place in my heart.
+
+I hope life gives you beautiful things.
+
+I hope you feel appreciated, understood and cared for.
+
+And I hope whenever you come across this little collection, it brings a smile to your face.
+
+Take care of yourself, beautiful.
+
+With affection,
+
+Jigar 🤍`
+}
+
+];
+
+function enterGallery() {
+  document.getElementById("hero").style.display = "none";
+  document.getElementById("gallery").style.display = "block";
+  window.scrollTo(0,0);
+}
+
+function openLetter(index) {
+  document.getElementById("letterTitle").innerText =
+    letters[index].title;
+
+  document.getElementById("letterContent").innerText =
+    letters[index].content;
+
+  document.getElementById("letterNumber").innerText =
+    "EXHIBIT " + String(index + 1).padStart(3,"0");
+
+  document.getElementById("modal").style.display = "flex";
+}
+
+function closeLetter() {
+  document.getElementById("modal").style.display = "none";
+}
+
+document.getElementById("modal").addEventListener("click", function(e) {
+  if (e.target === this) closeLetter();
+});
+
+for(let i=0; i<65; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.innerText = "✦";
+  star.style.left = Math.random()*100 + "%";
+  star.style.top = Math.random()*100 + "%";
+  star.style.fontSize = (5 + Math.random()*9) + "px";
+  star.style.animationDelay = Math.random()*4 + "s";
+  document.getElementById("stars").appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
