@@ -1,0 +1,649 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A New Year With You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080817;
+  color: #fff8f1;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%,100% { opacity: .2; transform: scale(.7); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+.moon {
+  position: fixed;
+  top: 9%;
+  right: 12%;
+  width: 85px;
+  height: 85px;
+  border-radius: 50%;
+  background: #fff1d0;
+  box-shadow: 0 0 35px #fff1d080, 0 0 100px #e8c68a40;
+  z-index: 0;
+}
+
+.moon:after {
+  content: "";
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  background: #080817;
+  border-radius: 50%;
+  top: -10px;
+  left: 22px;
+}
+
+section {
+  min-height: 100vh;
+  padding: 90px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.content {
+  width: min(720px, 100%);
+}
+
+.eyebrow {
+  color: #d8b98b;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(60px, 12vw, 105px);
+  font-weight: 400;
+  color: #f8dfb6;
+  line-height: 1.2;
+  text-shadow: 0 0 35px #e9c18a30;
+}
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 400;
+  font-size: clamp(34px, 7vw, 52px);
+  margin-bottom: 28px;
+  color: #f8dfb6;
+}
+
+p {
+  font-size: 14px;
+  line-height: 2.1;
+  font-weight: 300;
+  color: #e8dfdc;
+  margin: 16px auto;
+  max-width: 600px;
+}
+
+.script {
+  font-family: 'Great Vibes', cursive;
+  font-size: 38px;
+  color: #eac69a;
+  margin-top: 28px;
+}
+
+button {
+  border: 1px solid #d9b985;
+  background: transparent;
+  color: #f8dfb6;
+  padding: 15px 28px;
+  border-radius: 40px;
+  letter-spacing: 2px;
+  font-size: 10px;
+  cursor: pointer;
+  margin: 15px 8px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #d9b985;
+  color: #10101b;
+  box-shadow: 0 0 30px #d9b98550;
+}
+
+.divider {
+  width: 65px;
+  height: 1px;
+  background: #c9a776;
+  margin: 35px auto;
+}
+
+.heart {
+  color: #edb7bd;
+  font-size: 27px;
+  animation: heartbeat 1.8s infinite;
+  display: inline-block;
+}
+
+@keyframes heartbeat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+.fade {
+  opacity: 0;
+  transform: translateY(25px);
+  transition: 1.2s ease;
+}
+
+.fade.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.love-card {
+  border: 1px solid #d6b77c35;
+  background: #ffffff08;
+  padding: 28px;
+  border-radius: 18px;
+  margin: 22px auto;
+  max-width: 540px;
+  backdrop-filter: blur(8px);
+}
+
+.love-card p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+#letter {
+  display: none;
+  text-align: left;
+  background: #fff8ed;
+  color: #342b2a;
+  padding: 35px 28px;
+  border-radius: 5px;
+  box-shadow: 0 15px 60px #0008;
+  margin-top: 30px;
+}
+
+#letter p {
+  color: #51413d;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  line-height: 1.8;
+}
+
+#letter .script {
+  color: #936c50;
+  text-align: right;
+}
+
+footer {
+  padding: 45px 15px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  color: #bba98f;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.music-status {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #d8b98b;
+  margin-top: 12px;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 5;
+  animation: floatUp 3s ease-out forwards;
+}
+
+@keyframes floatUp {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-180px) scale(.3); }
+}
+
+@media(max-width:600px) {
+  .moon {
+    width: 55px;
+    height: 55px;
+    right: 9%;
+  }
+  .moon:after {
+    width: 50px;
+    height: 50px;
+    left: 15px;
+    top: -7px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div class="moon"></div>
+
+<section>
+  <div class="content fade show">
+    <div class="eyebrow">A little something for my favourite person</div>
+    <h1>Happy New Year,<br>Avani</h1>
+    <div class="divider"></div>
+    <p>
+      A new chapter. A thousand new possibilities.
+      And one person who makes the world feel a little more beautiful.
+    </p>
+    <div class="script">Here's to us, my love...</div>
+    <br>
+    <button onclick="document.getElementById('beginning').scrollIntoView({behavior:'smooth'})">
+      OPEN YOUR LITTLE SURPRISE ♡
+    </button>
+    <br>
+    <button id="musicButton" onclick="toggleMusic()">
+      ♫ Play our New Year melody
+    </button>
+    <div class="music-status" id="musicStatus">
+      AN ORIGINAL LITTLE MELODY, MADE WITH LOVE
+    </div>
+  </div>
+</section>
+
+<section id="beginning">
+  <div class="content fade">
+    <div class="eyebrow">A brand new beginning</div>
+    <h2>My favourite thought...</h2>
+    <p>
+      If I could make one wish for this new year, it would be
+      for more reasons to smile, more beautiful moments,
+      more adventures, more laughter, and more memories
+      that make our hearts feel full.
+    </p>
+    <p>
+      I hope this year is gentle with you.
+      I hope it brings you everything your heart has been
+      quietly wishing for.
+    </p>
+    <div class="script">And I hope I get to share some of that magic with you.</div>
+    <div class="heart">♥</div>
+  </div>
+</section>
+
+<section>
+  <div class="content fade">
+    <div class="eyebrow">A few things I want you to know</div>
+    <h2>In this new year...</h2>
+
+    <div class="love-card">
+      <p>I hope you never forget how incredibly beautiful you are, inside and out.</p>
+    </div>
+
+    <div class="love-card">
+      <p>I hope you laugh until your cheeks hurt and smile for absolutely no reason.</p>
+    </div>
+
+    <div class="love-card">
+      <p>I hope your dreams find their way to you, one by one, in the most wonderful ways.</p>
+    </div>
+
+    <div class="love-card">
+      <p>I hope you feel appreciated, adored, celebrated and loved in all the little ways.</p>
+    </div>
+
+    <div class="love-card">
+      <p>And I hope we create moments so lovely that even the stars would be a little jealous.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="content fade">
+    <div class="eyebrow">A little daydream</div>
+    <h2>Imagine this...</h2>
+    <p>
+      A beautiful evening. A sky full of stars.
+      Your favourite song playing somewhere in the background.
+      A little laughter, a little teasing, silly conversations
+      that somehow turn into hours.
+    </p>
+    <p>
+      No grand plans. No perfect scripts.
+      Just two people enjoying the moment,
+      making ordinary things feel extraordinary.
+    </p>
+    <div class="script">That sounds like a beautiful year to me.</div>
+  </div>
+</section>
+
+<section>
+  <div class="content fade">
+    <div class="eyebrow">My wishes for you</div>
+    <h2>Dear universe...</h2>
+    <p>
+      Please give this girl a year filled with happiness.
+      Give her the courage to chase every dream,
+      the strength to overcome every challenge,
+      and countless little reasons to feel proud of herself.
+    </p>
+    <p>
+      Let her have peaceful mornings, magical evenings,
+      unexpected surprises, genuine friendships,
+      exciting adventures and a heart that feels light.
+    </p>
+    <p>
+      And whenever life gets a little difficult,
+      remind her that she is capable of so much more
+      than she sometimes realises.
+    </p>
+    <div class="heart">♥</div>
+  </div>
+</section>
+
+<section>
+  <div class="content fade">
+    <div class="eyebrow">One last little thing</div>
+    <h2>A letter for you...</h2>
+    <p>
+      There are so many things I could write,
+      but sometimes the simplest words carry the biggest feelings.
+    </p>
+    <button onclick="openLetter()">READ MY NEW YEAR LETTER ♡</button>
+
+    <div id="letter">
+      <h2 style="font-size:35px;color:#936c50;">My dearest Avani,</h2>
+
+      <p>
+        Happy New Year, beautiful.
+      </p>
+
+      <p>
+        I don't know what every page of this new chapter will look like,
+        but I do know that I wish it to be filled with beautiful things
+        for you.
+      </p>
+
+      <p>
+        I want you to experience the kind of happiness that stays
+        long after the moment has passed. The kind of laughter
+        that makes your stomach hurt, the kind of peace that
+        makes you close your eyes and smile, and the kind of
+        little surprises that turn an ordinary day into a favourite memory.
+      </p>
+
+      <p>
+        I hope we get to collect beautiful moments together.
+        To discover new places, laugh at ridiculous things,
+        have endless conversations, make spontaneous plans
+        and find magic in the smallest details.
+      </p>
+
+      <p>
+        I want to keep reminding you that you are lovely.
+        Not just because of your smile or your eyes,
+        but because of the person you are.
+        Your little ways, your thoughts, your heart,
+        and all the things that make you uniquely you.
+      </p>
+
+      <p>
+        If this year gives us a thousand reasons to smile,
+        I hope we make a thousand memories out of them.
+        And if it gives us a few difficult days,
+        I hope we find the patience and kindness to get through them.
+      </p>
+
+      <p>
+        So here's to fresh beginnings, beautiful surprises,
+        late-night conversations, warm hugs, silly jokes,
+        spontaneous adventures and a whole lot of love.
+      </p>
+
+      <p>
+        May this year be as wonderful as the smile
+        you bring to my face.
+      </p>
+
+      <p>
+        I love you, Avani. More than these little words
+        could ever properly explain.
+      </p>
+
+      <div class="script">Always sending you love,</div>
+      <div class="script">Your Booboo ❤️</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="content fade">
+    <div class="eyebrow">And so it begins...</div>
+    <h1>To a beautiful<br>new year</h1>
+    <div class="divider"></div>
+    <p>
+      May the stars be brighter, the dreams be bigger,
+      the smiles be wider and the love be endless.
+    </p>
+    <div class="script">Happy New Year, my beautiful Avani.</div>
+    <div style="font-size:38px;margin-top:25px;">❤️ ✨ 🌙</div>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})">
+      TAKE ME BACK TO THE STARS ↑
+    </button>
+  </div>
+</section>
+
+<footer>
+  MADE WITH A LITTLE BIT OF MAGIC AND A LOT OF LOVE
+  <div style="margin-top:15px;font-size:18px;">♥</div>
+</footer>
+
+<script>
+// Create a sky full of stars
+const starContainer = document.getElementById('stars');
+
+for(let i=0; i<150; i++){
+  const star = document.createElement('div');
+  star.className = 'star';
+  star.style.left = Math.random()*100 + '%';
+  star.style.top = Math.random()*100 + '%';
+  star.style.width = (Math.random()*2+1) + 'px';
+  star.style.height = star.style.width;
+  star.style.animationDelay = Math.random()*4 + 's';
+  star.style.animationDuration = (Math.random()*3+2) + 's';
+  starContainer.appendChild(star);
+}
+
+// Reveal sections as they appear
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+    }
+  });
+},{threshold:0.15});
+
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+// Reveal the letter
+function openLetter(){
+  const letter = document.getElementById('letter');
+  letter.style.display = 'block';
+  letter.scrollIntoView({behavior:'smooth',block:'center'});
+  createSparkles();
+}
+
+// Floating sparkles
+function createSparkles(){
+  for(let i=0;i<30;i++){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.innerHTML = ['♥','✦','✨','♡'][Math.floor(Math.random()*4)];
+    s.style.left = Math.random()*100+'vw';
+    s.style.top = (55+Math.random()*35)+'vh';
+    s.style.fontSize = (12+Math.random()*20)+'px';
+    s.style.color = '#f5d5aa';
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),3000);
+  }
+}
+
+// Original cinematic instrumental.
+// Gentle plucked notes and warm sustained harmonies.
+// This is an original composition, not a copy of any song.
+
+let audioContext;
+let master;
+let musicTimer;
+let playing = false;
+let nextNoteTime = 0;
+let noteIndex = 0;
+
+const progression = [
+  [196.00, 246.94, 293.66, 392.00],
+  [174.61, 220.00, 261.63, 349.23],
+  [146.83, 196.00, 246.94, 293.66],
+  [164.81, 220.00, 261.63, 329.63]
+];
+
+function pluck(freq,time,volume=0.12){
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+  const filter = audioContext.createBiquadFilter();
+
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(freq,time);
+
+  filter.type = 'lowpass';
+  filter.frequency.value = 1800;
+
+  gain.gain.setValueAtTime(0.0001,time);
+  gain.gain.exponentialRampToValueAtTime(volume,time+0.025);
+  gain.gain.exponentialRampToValueAtTime(0.0001,time+2.3);
+
+  osc.connect(filter);
+  filter.connect(gain);
+  gain.connect(master);
+
+  osc.start(time);
+  osc.stop(time+2.4);
+}
+
+function pad(freq,time,duration=3){
+  const osc = audioContext.createOscillator();
+  const gain = audioContext.createGain();
+
+  osc.type = 'sine';
+  osc.frequency.value = freq;
+
+  gain.gain.setValueAtTime(0.0001,time);
+  gain.gain.linearRampToValueAtTime(0.035,time+1);
+  gain.gain.setValueAtTime(0.035,time+duration-0.5);
+  gain.gain.exponentialRampToValueAtTime(0.0001,time+duration);
+
+  osc.connect(gain);
+  gain.connect(master);
+
+  osc.start(time);
+  osc.stop(time+duration+0.1);
+}
+
+function scheduleMusic(){
+  if(!playing) return;
+
+  while(nextNoteTime < audioContext.currentTime+0.5){
+    const chordIndex = Math.floor(noteIndex/8)%4;
+    const chord = progression[chordIndex];
+    const step = noteIndex%8;
+
+    // Arpeggiated acoustic-inspired plucks
+    const pattern = [0,1,2,3,2,1,2,3];
+    const freq = chord[pattern[step]];
+
+    pluck(freq,nextNoteTime,0.10);
+
+    // Warm bass note
+    if(step===0){
+      pluck(chord[0]/2,nextNoteTime,0.09);
+      chord.forEach(f=>pad(f,nextNoteTime,3.8));
+    }
+
+    // A little high-register sparkle
+    if(step===6){
+      pluck(chord[2]*2,nextNoteTime,0.045);
+    }
+
+    noteIndex++;
+    nextNoteTime += 0.43;
+  }
+
+  musicTimer = setTimeout(scheduleMusic,100);
+}
+
+async function toggleMusic(){
+  const button = document.getElementById('musicButton');
+  const status = document.getElementById('musicStatus');
+
+  if(!audioContext){
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    master = audioContext.createGain();
+    master.gain.value = 0.65;
+    master.connect(audioContext.destination);
+  }
+
+  if(audioContext.state==='suspended'){
+    await audioContext.resume();
+  }
+
+  if(!playing){
+    playing = true;
+    nextNoteTime = audioContext.currentTime+0.1;
+    scheduleMusic();
+    button.innerHTML = 'Ⅱ Pause the melody';
+    status.innerHTML = 'A LITTLE SOUNDTRACK FOR OUR NEW BEGINNING ❤️';
+  }else{
+    playing = false;
+    clearTimeout(musicTimer);
+    master.gain.setTargetAtTime(0,audioContext.currentTime,0.15);
+    setTimeout(()=>{
+      if(!playing) master.gain.setTargetAtTime(0.65,audioContext.currentTime,0.3);
+    },500);
+    button.innerHTML = '♫ Play our New Year melody';
+    status.innerHTML = 'PAUSED, BUT THE LOVE IS STILL PLAYING';
+  }
+}
+</script>
+
+</body>
+</html>
