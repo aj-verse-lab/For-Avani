@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVANI.exe | Happiness Machine</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap');
+
+:root {
+  --pink: #ff65a3;
+  --purple: #a78bfa;
+  --cyan: #72e8ed;
+  --yellow: #ffe58b;
+  --bg: #100b20;
+}
+
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 15% 15%, #52255b 0, transparent 30%),
+    radial-gradient(circle at 85% 80%, #202f64 0, transparent 35%),
+    var(--bg);
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.12;
+  background:repeating-linear-gradient(
+    transparent 0px,
+    transparent 3px,
+    #ffffff 4px
+  );
+  z-index:5;
+}
+
+.container {
+  width:min(850px,92%);
+  margin:auto;
+  padding:35px 0 80px;
+  position:relative;
+  z-index:2;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid #ffffff25;
+  padding-bottom:20px;
+  font-family:'Press Start 2P';
+  font-size:9px;
+  color:var(--cyan);
+}
+
+.online {
+  color:#8bffad;
+}
+
+.hero {
+  text-align:center;
+  padding:75px 10px 55px;
+}
+
+.pixel {
+  font-family:'Press Start 2P';
+  line-height:1.8;
+  font-size:clamp(18px,4vw,30px);
+}
+
+.hero h1 {
+  color:var(--pink);
+  text-shadow:4px 4px 0 #7c2867,0 0 35px #ff65a377;
+}
+
+.subtitle {
+  margin-top:18px;
+  color:#d4c8e8;
+  font-size:14px;
+  line-height:1.8;
+}
+
+.avatar {
+  width:125px;
+  height:125px;
+  border-radius:32px;
+  margin:35px auto 25px;
+  display:grid;
+  place-items:center;
+  font-size:62px;
+  background:linear-gradient(135deg,#ff65a3,#a78bfa);
+  box-shadow:0 0 45px #ff65a355;
+  animation:bob 2.5s infinite ease-in-out;
+}
+
+@keyframes bob {
+  0%,100% {transform:translateY(0) rotate(-4deg)}
+  50% {transform:translateY(-10px) rotate(4deg)}
+}
+
+.panel {
+  border:1px solid #ffffff30;
+  border-radius:20px;
+  background:#ffffff0b;
+  padding:25px;
+  margin:22px 0;
+  box-shadow:0 15px 45px #0003;
+  backdrop-filter:blur(12px);
+}
+
+.panel-title {
+  font-family:'Press Start 2P';
+  font-size:11px;
+  color:var(--yellow);
+  line-height:1.9;
+  margin-bottom:20px;
+}
+
+button {
+  border:0;
+  border-radius:12px;
+  background:linear-gradient(135deg,var(--pink),#bd78ef);
+  color:white;
+  font-family:'DM Sans',sans-serif;
+  font-weight:700;
+  padding:14px 19px;
+  cursor:pointer;
+  transition:.2s;
+  margin:5px;
+  box-shadow:0 5px 0 #783e83;
+}
+
+button:hover {
+  transform:translateY(-3px);
+  filter:brightness(1.13);
+}
+
+button:active {
+  transform:translateY(3px);
+  box-shadow:none;
+}
+
+button.secondary {
+  background:#282044;
+  box-shadow:0 5px 0 #17132d;
+  border:1px solid #ffffff20;
+}
+
+button.cyan {
+  background:linear-gradient(135deg,#45cbd5,#6c9ff2);
+  box-shadow:0 5px 0 #345e9b;
+}
+
+button.yellow {
+  background:linear-gradient(135deg,#f8c96c,#f18c9b);
+  box-shadow:0 5px 0 #9b5266;
+}
+
+.center {text-align:center}
+
+.meter {
+  height:17px;
+  background:#ffffff16;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+
+.meter-fill {
+  height:100%;
+  width:0%;
+  border-radius:20px;
+  background:linear-gradient(90deg,#ff65a3,#ffcf83,#a78bfa);
+  transition:width 1s ease;
+}
+
+.small {
+  color:#c6b9d8;
+  font-size:12px;
+  line-height:1.8;
+}
+
+.output {
+  min-height:100px;
+  border:1px dashed #ffffff40;
+  border-radius:14px;
+  padding:20px;
+  margin-top:18px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  line-height:1.8;
+  color:#ffe1ed;
+  font-size:17px;
+  background:#ffffff08;
+}
+
+.game-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+
+.game-tile {
+  min-height:85px;
+  border:1px solid #ffffff25;
+  background:#211a38;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:30px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.game-tile:hover {
+  background:#49305b;
+  transform:scale(1.04);
+}
+
+.gift {
+  font-size:70px;
+  text-align:center;
+  cursor:pointer;
+  display:block;
+  margin:20px auto;
+  transition:.3s;
+}
+
+.gift:hover {
+  transform:rotate(-10deg) scale(1.15);
+}
+
+.hidden {
+  display:none;
+}
+
+.result-card {
+  background:linear-gradient(135deg,#ff65a326,#a78bfa26);
+  border:1px solid #ffb4d755;
+  border-radius:16px;
+  padding:25px;
+  text-align:center;
+  margin-top:18px;
+  animation:appear .5s ease;
+}
+
+@keyframes appear {
+  from {opacity:0;transform:scale(.9)}
+  to {opacity:1;transform:scale(1)}
+}
+
+.result-card h3 {
+  color:var(--yellow);
+  font-family:'Pacifico',cursive;
+  font-size:27px;
+  font-weight:400;
+  margin-bottom:12px;
+}
+
+.result-card p {
+  line-height:1.8;
+  color:#f5e8fa;
+}
+
+.final {
+  text-align:center;
+  padding:70px 15px 20px;
+}
+
+.final h2 {
+  font-family:'Pacifico',cursive;
+  color:var(--pink);
+  font-size:clamp(32px,7vw,48px);
+  font-weight:400;
+  margin:20px 0;
+}
+
+.final p {
+  color:#e5d9ee;
+  line-height:2;
+  font-size:15px;
+}
+
+footer {
+  text-align:center;
+  padding:40px 10px;
+  color:#a99ab9;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.confetti {
+  position:fixed;
+  top:-20px;
+  z-index:10;
+  pointer-events:none;
+  animation:fall 3.5s linear forwards;
+}
+
+@keyframes fall {
+  to {transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media(max-width:500px) {
+  .game-grid {grid-template-columns:repeat(3,1fr)}
+  .panel {padding:19px}
+  .topbar {font-size:7px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="topbar">
+    <span>AVANI.exe</span>
+    <span class="online">● SYSTEM ONLINE</span>
+  </div>
+
+  <header class="hero">
+    <div class="pixel">WELCOME TO</div>
+    <h1 class="pixel">AVANI LAND!</h1>
+    <div class="avatar">👑</div>
+    <p class="subtitle">
+      A very exclusive happiness arcade.<br>
+      One player. Unlimited cuteness.<br>
+      Designed for one ridiculously special human.
+    </p>
+    <button onclick="startGame()">START YOUR GAME ♡</button>
+  </header>
+
+  <section class="panel center" id="game">
+    <div class="panel-title">01 / THE LOVE METER</div>
+    <p class="small">
+      Calculating how wonderful you are...
+    </p>
+    <div class="meter">
+      <div class="meter-fill" id="meter"></div>
+    </div>
+    <div class="pixel" id="percentage" style="font-size:18px;color:var(--pink)">0%</div>
+    <p class="small" id="meterText">
+      Please wait while the machine processes your awesomeness.
+    </p>
+    <button class="cyan" onclick="runMeter()">CALCULATE AGAIN</button>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">02 / THE COMPLIMENT GENERATOR</div>
+    <p class="small">
+      Press the button. Receive a completely valid reason to smile.
+    </p>
+    <div class="output" id="compliment">
+      Your next compliment is waiting...
+    </div>
+    <div class="center">
+      <button onclick="newCompliment()">GIVE ME ONE MORE ♡</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">03 / PICK A SURPRISE</div>
+    <p class="small">
+      Three mystery buttons. Three little doses of affection.
+    </p>
+
+    <div class="game-grid">
+      <div class="game-tile" onclick="surprise(0)">🎀</div>
+      <div class="game-tile" onclick="surprise(1)">💌</div>
+      <div class="game-tile" onclick="surprise(2)">🍫</div>
+      <div class="game-tile" onclick="surprise(3)">🌷</div>
+      <div class="game-tile" onclick="surprise(4)">✨</div>
+      <div class="game-tile" onclick="surprise(5)">🧸</div>
+    </div>
+
+    <div class="output" id="surpriseOutput">
+      Choose your mystery surprise!
+    </div>
+  </section>
+
+  <section class="panel center">
+    <div class="panel-title">04 / THE VIRTUAL GIFT SHOP</div>
+    <p class="small">
+      Your imaginary shopping cart is full of things you deserve.
+    </p>
+
+    <span class="gift" onclick="openGift()">🎁</span>
+
+    <p id="giftHint" class="small">Tap the gift to unwrap it.</p>
+
+    <div id="giftResult" class="result-card hidden">
+      <h3>A gift just for you!</h3>
+      <p>
+        A lifetime supply of warm hugs, spontaneous adventures,
+        unlimited laughter, forehead kisses, chocolate,
+        and reminders that you are absolutely precious. ❤️
+      </p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">05 / AVANI'S ACHIEVEMENTS</div>
+
+    <div class="love-card">
+      <p>🏆 <b>Professional Smile Creator</b></p>
+      <p class="small">Has the ability to make a day better without even trying.</p>
+    </div>
+
+    <div class="love-card">
+      <p>💎 <b>Certified One Of A Kind</b></p>
+      <p class="small">No duplicates found. No replacement available.</p>
+    </div>
+
+    <div class="love-card">
+      <p>🪄 <b>Chief Magic Officer</b></p>
+      <p class="small">Turns ordinary little moments into something memorable.</p>
+    </div>
+
+    <div class="love-card">
+      <p>🍫 <b>Supreme Chocolate Enthusiast</b></p>
+      <p class="small">KitKat and Ferrero Rocher department approved.</p>
+    </div>
+
+    <div class="love-card">
+      <p>👑 <b>Queen Of Being Avani</b></p>
+      <p class="small">An achievement that requires absolutely no explanation.</p>
+    </div>
+  </section>
+
+  <section class="panel center">
+    <div class="panel-title">06 / A SECRET MESSAGE</div>
+    <p class="small">
+      The machine has detected something important.
+      Would you like to retrieve it?
+    </p>
+    <button class="yellow" onclick="secretMessage()">UNLOCK SECRET MESSAGE</button>
+    <div id="secret" class="output">
+      🔒 MESSAGE ENCRYPTED
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="pixel" style="font-size:12px;color:var(--cyan)">
+      GAME COMPLETE
+    </div>
+    <h2>One thing before you go...</h2>
+    <p>
+      Avani, I hope you never run out of reasons to smile.
+      I hope life surprises you in the loveliest ways.
+      I hope you always find a little magic in the ordinary.
+    </p>
+    <p>
+      And I hope you always know that there is someone
+      out here who thinks the world is a little more
+      wonderful because you exist in it.
+    </p>
+    <h2 style="font-size:35px;">You're my favourite kind of wonderful. ❤️</h2>
+    <p>With a ridiculous amount of love,</p>
+    <div style="font-family:Pacifico;color:var(--pink);font-size:28px;margin-top:15px">
+      Your Booboo ♡
+    </div>
+    <br>
+    <button onclick="celebrate()">ACTIVATE MAXIMUM HAPPINESS</button>
+  </section>
+
+</div>
+
+<footer>
+  AVANI LAND • BUILT WITH LOVE • NO BORING DAYS ALLOWED
+</footer>
+
+<script>
+function startGame() {
+  document.getElementById('game').scrollIntoView({behavior:'smooth'});
+  celebrate();
+}
+
+function runMeter() {
+  const meter = document.getElementById('meter');
+  const percentage = document.getElementById('percentage');
+  const text = document.getElementById('meterText');
+
+  meter.style.width = '0%';
+  percentage.innerText = '0%';
+
+  setTimeout(()=>{
+    meter.style.width = '100%';
+    percentage.innerText = '∞ %';
+    text.innerText = 'ERROR: The scale is too small to measure how wonderful you are. ❤️';
+    celebrate();
+  },350);
+}
+
+const compliments = [
+  "Your smile deserves its own appreciation award. Seriously.",
+  "You have that rare kind of charm that makes people feel good just being around you.",
+  "Your eyes could make even the busiest day pause for a moment.",
+  "You are beautiful, but your personality makes the whole package unfairly perfect.",
+  "You deserve flowers on random Tuesdays, not just special occasions.",
+  "If being adorable were a competitive sport, the trophy would already have your name on it.",
+  "You make the word lovely feel like an understatement.",
+  "Your laugh should be officially classified as a mood booster.",
+  "You have a beautiful way of making little things feel special.",
+  "The world got a little extra lucky when it got you.",
+  "You are somebody's favourite notification, and definitely somebody's favourite thought.",
+  "You deserve every soft, happy, wonderful thing this universe has to offer."
+];
+
+function newCompliment() {
+  const item = compliments[Math.floor(Math.random()*compliments.length)];
+  document.getElementById('compliment').innerText = item;
+  pop();
+}
+
+const surprises = [
+  "🎀 Surprise! You deserve to be treated like royalty. No negotiations.",
+  "💌 Tiny reminder: You are loved, appreciated and absolutely irreplaceable.",
+  "🍫 A chocolate delivery has been mentally dispatched. KitKat and Ferrero included.",
+  "🌷 An imaginary bouquet, because you deserve flowers even on ordinary days.",
+  "✨ Your daily reminder that you are someone's favourite little plot twist.",
+  "🧸 One extremely big virtual hug, with extra warmth and zero expiry date."
+];
+
+function surprise(index) {
+  document.getElementById('surpriseOutput').innerText = surprises[index];
+  pop();
+}
+
+function openGift() {
+  document.getElementById('giftResult').classList.remove('hidden');
+  document.getElementById('giftHint').innerText = "Gift successfully unwrapped. Happiness delivered. ❤️";
+  celebrate();
+}
+
+function secretMessage() {
+  document.getElementById('secret').innerHTML =
+    "💗 SECRET UNLOCKED 💗<br><br>" +
+    "Out of all the people in this enormous world, " +
+    "you are one of the most beautiful little reasons " +
+    "to believe that life can be magical. " +
+    "Never underestimate how special you are, Avani.";
+  celebrate();
+}
+
+function pop() {
+  for(let i=0;i<12;i++){
+    const el=document.createElement('div');
+    el.className='confetti';
+    el.innerText=['💗','✨','🌸','⭐','💕'][Math.floor(Math.random()*5)];
+    el.style.left=Math.random()*100+'vw';
+    el.style.animationDelay=Math.random()*.5+'s';
+    el.style.fontSize=(14+Math.random()*20)+'px';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),4000);
+  }
+}
+
+function celebrate() {
+  for(let i=0;i<45;i++){
+    setTimeout(pop,i*30);
+  }
+}
+</script>
+
+</body>
+</html>
