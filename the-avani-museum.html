@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Avani Museum | A Private Exhibition</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+:root{
+  --bg:#eeeae2;
+  --ink:#24231f;
+  --muted:#77736c;
+  --gold:#a88959;
+  --paper:#faf8f2;
+  --line:#d8d1c5;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+nav{
+  height:70px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--line);
+  font-size:10px;
+  letter-spacing:2px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:#eeeae2eF;
+  backdrop-filter:blur(12px);
+}
+
+.logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  letter-spacing:1px;
+}
+
+.nav-right{color:var(--muted)}
+
+.hero{
+  min-height:88vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:80px 9%;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero:after{
+  content:"A";
+  position:absolute;
+  font-family:'Cormorant Garamond',serif;
+  font-size:65vw;
+  right:-5%;
+  top:0;
+  line-height:1;
+  color:#a889590b;
+  z-index:0;
+  pointer-events:none;
+}
+
+.hero-content{position:relative;z-index:1}
+
+.kicker{
+  text-transform:uppercase;
+  letter-spacing:4px;
+  font-size:9px;
+  color:var(--gold);
+  margin-bottom:28px;
+}
+
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(65px,12vw,145px);
+  font-weight:400;
+  line-height:.85;
+  letter-spacing:-4px;
+}
+
+h1 em{
+  display:block;
+  color:var(--gold);
+  font-weight:400;
+  margin-left:10%;
+}
+
+.hero-description{
+  max-width:440px;
+  font-size:13px;
+  line-height:2;
+  color:var(--muted);
+  margin-top:38px;
+}
+
+.hero-bottom{
+  margin-top:65px;
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.line{
+  width:55px;
+  height:1px;
+  background:var(--gold);
+}
+
+button{
+  border:1px solid var(--ink);
+  background:transparent;
+  color:var(--ink);
+  padding:15px 23px;
+  font-family:inherit;
+  font-size:9px;
+  letter-spacing:2px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:var(--ink);
+  color:white;
+}
+
+.section{
+  padding:105px 9%;
+}
+
+.section-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:20px;
+  margin-bottom:55px;
+}
+
+.section-number{
+  font-size:10px;
+  letter-spacing:3px;
+  color:var(--gold);
+}
+
+h2{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:400;
+  font-size:clamp(40px,7vw,70px);
+  line-height:1;
+  margin-top:15px;
+}
+
+.section-sub{
+  max-width:270px;
+  font-size:11px;
+  line-height:2;
+  color:var(--muted);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+}
+
+.exhibit{
+  background:var(--paper);
+  cursor:pointer;
+  transition:.4s;
+  border:1px solid #d8d1c580;
+}
+
+.exhibit:hover{
+  transform:translateY(-7px);
+  box-shadow:0 25px 50px #29231a15;
+}
+
+.art{
+  min-height:290px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.art-one{
+  background:linear-gradient(135deg,#d8c6b1,#a78b74);
+}
+.art-two{
+  background:linear-gradient(135deg,#d7dce0,#929fa5);
+}
+.art-three{
+  background:linear-gradient(135deg,#e8c9ca,#b57d83);
+}
+.art-four{
+  background:linear-gradient(135deg,#c5c6a6,#84896a);
+}
+
+.art-symbol{
+  font-family:'Cormorant Garamond',serif;
+  font-size:100px;
+  color:#fff9efb8;
+  font-style:italic;
+}
+
+.art-label{
+  position:absolute;
+  bottom:17px;
+  left:20px;
+  font-size:8px;
+  letter-spacing:3px;
+  color:#fff;
+}
+
+.exhibit-info{padding:24px}
+
+.exhibit-info h3{
+  font-family:'Cormorant Garamond',serif;
+  font-weight:500;
+  font-size:29px;
+  margin-bottom:8px;
+}
+
+.exhibit-info p{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+}
+
+.exhibit-detail{
+  display:none;
+  padding:0 24px 25px;
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  line-height:1.6;
+  color:#665747;
+}
+
+.exhibit.open .exhibit-detail{display:block}
+
+.exhibit.open .art{min-height:240px}
+
+.quote-section{
+  background:#292822;
+  color:#f5efe5;
+  padding:120px 10%;
+  text-align:center;
+}
+
+.quote-mark{
+  font-family:'Cormorant Garamond',serif;
+  font-size:100px;
+  color:var(--gold);
+  line-height:.8;
+}
+
+.quote-section blockquote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(28px,5vw,50px);
+  line-height:1.4;
+  max-width:800px;
+  margin:35px auto;
+}
+
+.quote-section small{
+  color:#c5bba9;
+  letter-spacing:3px;
+  font-size:9px;
+}
+
+.audio-guide{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  border:1px solid var(--line);
+  padding:25px;
+  margin-top:35px;
+  background:var(--paper);
+}
+
+.audio-icon{
+  font-size:27px;
+  color:var(--gold);
+}
+
+.audio-guide p{
+  font-size:11px;
+  line-height:1.8;
+  color:var(--muted);
+  flex:1;
+}
+
+.timeline{
+  border-left:1px solid var(--gold);
+  margin:45px 0 0 10px;
+  padding-left:35px;
+}
+
+.moment{
+  position:relative;
+  padding:0 0 50px;
+}
+
+.moment:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  border-radius:50%;
+  left:-40px;
+  top:7px;
+}
+
+.moment h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:30px;
+  font-weight:500;
+  margin-bottom:9px;
+}
+
+.moment p{
+  max-width:550px;
+  font-size:12px;
+  line-height:2;
+  color:var(--muted);
+}
+
+.private-room{
+  background:#ded6c9;
+  text-align:center;
+  padding:120px 8%;
+}
+
+.private-room h2{
+  max-width:650px;
+  margin:20px auto;
+}
+
+.private-room p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:23px;
+  max-width:560px;
+  line-height:1.7;
+  margin:25px auto;
+  color:#625b51;
+}
+
+#finalReveal{
+  display:none;
+  max-width:650px;
+  margin:40px auto 0;
+  background:var(--paper);
+  padding:45px 30px;
+  text-align:left;
+  box-shadow:0 20px 50px #453b2b16;
+  animation:fade .8s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+#finalReveal h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:35px;
+  color:var(--gold);
+  font-weight:400;
+  margin-bottom:20px;
+}
+
+#finalReveal p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:21px;
+  line-height:1.8;
+  margin:17px 0;
+}
+
+.signature{
+  text-align:right;
+  color:var(--gold);
+  font-family:'Cormorant Garamond',serif;
+  font-size:29px;
+  margin-top:35px;
+  font-style:italic;
+}
+
+footer{
+  padding:45px 8%;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  font-size:9px;
+  letter-spacing:2px;
+  color:var(--muted);
+}
+
+@media(max-width:650px){
+  .gallery{grid-template-columns:1fr}
+  .section-head{display:block}
+  .section-sub{margin-top:20px}
+  .hero{min-height:80vh}
+  h1{letter-spacing:-2px}
+  .audio-guide{align-items:flex-start}
+  footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">The Avani Museum.</div>
+  <div class="nav-right">A PRIVATE COLLECTION · EST. WITH LOVE</div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <div class="kicker">A very special exhibition / Admission: One beautiful soul</div>
+
+    <h1>The Art of<br><em>Being Avani.</em></h1>
+
+    <p class="hero-description">
+      Some things are too beautiful to be explained in a sentence.
+      Some people deserve more than a compliment.
+      This little museum exists for one such person.
+    </p>
+
+    <div class="hero-bottom">
+      <div class="line"></div>
+      <button onclick="document.getElementById('exhibitions').scrollIntoView({behavior:'smooth'})">
+        ENTER THE EXHIBITION
+      </button>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="exhibitions">
+
+  <div class="section-head">
+    <div>
+      <div class="section-number">GALLERY 01 — 04</div>
+      <h2>The permanent<br>collection.</h2>
+    </div>
+
+    <p class="section-sub">
+      Four little exhibits. Four different ways of appreciating
+      someone who is wonderfully, unmistakably herself.
+    </p>
+  </div>
+
+  <div class="gallery">
+
+    <article class="exhibit" onclick="toggleExhibit(this)">
+      <div class="art art-one">
+        <div class="art-symbol">A.</div>
+        <div class="art-label">EXHIBIT Nº 001</div>
+      </div>
+      <div class="exhibit-info">
+        <h3>The Beautiful Mind</h3>
+        <p>A portrait of curiosity, intelligence and everything happening behind those lovely eyes.</p>
+      </div>
+      <div class="exhibit-detail">
+        There is something incredibly attractive about a person who has her own thoughts, ideas, curiosity and perspective. Your mind is part of what makes you so beautiful. Never stop being curious, never stop learning, and never stop being wonderfully you.
+      </div>
+    </article>
+
+    <article class="exhibit" onclick="toggleExhibit(this)">
+      <div class="art art-two">
+        <div class="art-symbol">♡</div>
+        <div class="art-label">EXHIBIT Nº 002</div>
+      </div>
+      <div class="exhibit-info">
+        <h3>The Smile Collection</h3>
+        <p>A study of the world's most effective mood-changing masterpiece.</p>
+      </div>
+      <div class="exhibit-detail">
+        Some smiles are polite. Some are pretty. And then there is yours. The kind that makes someone pause, smile back, and suddenly feel that everything is a little better. If smiles were paintings, yours would be displayed in the biggest room.
+      </div>
+    </article>
+
+    <article class="exhibit" onclick="toggleExhibit(this)">
+      <div class="art art-three">
+        <div class="art-symbol">∞</div>
+        <div class="art-label">EXHIBIT Nº 003</div>
+      </div>
+      <div class="exhibit-info">
+        <h3>The Little Details</h3>
+        <p>An appreciation of the tiny things that make a person extraordinary.</p>
+      </div>
+      <div class="exhibit-detail">
+        The little expressions, the unexpected jokes, the preferences, the quirks, the things you love, the way you speak about something you are passionate about. The details that might seem ordinary to you are exactly what make you unforgettable.
+      </div>
+    </article>
+
+    <article class="exhibit" onclick="toggleExhibit(this)">
+      <div class="art art-four">
+        <div class="art-symbol">✦</div>
+        <div class="art-label">EXHIBIT Nº 004</div>
+      </div>
+      <div class="exhibit-info">
+        <h3>The Unwritten Chapter</h3>
+        <p>A celebration of every possibility waiting in front of you.</p>
+      </div>
+      <div class="exhibit-detail">
+        There are places you haven't seen, books you haven't read, songs you haven't discovered, adventures waiting to happen and dreams still taking shape. I hope you get to experience so many beautiful things. Your story deserves endless wonderful chapters.
+      </div>
+    </article>
+
+  </div>
+
+  <div class="audio-guide">
+    <div class="audio-icon">♫</div>
+    <p>
+      <b>THE AUDIO GUIDE</b><br>
+      Take your time with every exhibit. There is no rush in a place built to appreciate beauty.
+    </p>
+    <button onclick="document.getElementById('quote').scrollIntoView({behavior:'smooth'})">
+      CONTINUE
+    </button>
+  </div>
+
+</section>
+
+<section class="quote-section" id="quote">
+  <div class="quote-mark">“</div>
+  <blockquote>
+    If beauty were an art form, some people would simply be the entire gallery.
+  </blockquote>
+  <small>AN OBSERVATION FROM THE CURATOR</small>
+</section>
+
+<section class="section">
+
+  <div class="section-number">THE CURATOR'S NOTES</div>
+  <h2>What makes a<br>masterpiece?</h2>
+
+  <div class="timeline">
+
+    <div class="moment">
+      <h3>It's not perfection.</h3>
+      <p>
+        It's the authenticity. The things that make you human,
+        the way you think, the way you feel, and the way you
+        experience the world.
+      </p>
+    </div>
+
+    <div class="moment">
+      <h3>It's not about being admired.</h3>
+      <p>
+        It's about being yourself without needing to become
+        anybody else. There is something wonderful about
+        knowing who you are.
+      </p>
+    </div>
+
+    <div class="moment">
+      <h3>It's the little things.</h3>
+      <p>
+        The books, the chocolates, the laughter, the favourite
+        things, the conversations and the tiny moments that
+        become unexpectedly precious.
+      </p>
+    </div>
+
+    <div class="moment">
+      <h3>It's simply being Avani.</h3>
+      <p>
+        No grand explanation needed. No comparison required.
+        Just you, being your wonderfully unique self.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<section class="private-room">
+
+  <div class="section-number">ROOM Nº 005 · PRIVATE VIEWING</div>
+
+  <h2>There is one final exhibit.</h2>
+
+  <p>
+    It isn't a painting. It isn't a sculpture.
+    It isn't something that could ever be placed behind glass.
+  </p>
+
+  <p>
+    It is something a little more personal.
+  </p>
+
+  <button onclick="reveal()">OPEN THE PRIVATE ROOM</button>
+
+  <div id="finalReveal">
+
+    <h3>The Most Beautiful Thing I Know.</h3>
+
+    <p>Dear Avani,</p>
+
+    <p>
+      I wanted to create something different for you.
+      Something that wasn't just another page full of
+      pretty words, but a little place where you could
+      see yourself through the eyes of someone who
+      thinks you are genuinely extraordinary.
+    </p>
+
+    <p>
+      You know what I find beautiful about you?
+      It's not just one thing. It's the combination
+      of everything that makes you Avani.
+    </p>
+
+    <p>
+      Your smile, your intelligence, your personality,
+      your interests, your little preferences, your
+      expressions and all those tiny details that
+      make you impossible to mistake for anybody else.
+    </p>
+
+    <p>
+      I hope you never become so busy chasing everything
+      you want that you forget to appreciate the wonderful
+      person you already are.
+    </p>
+
+    <p>
+      I hope you have a life full of stories worth telling,
+      places worth remembering, people who genuinely
+      appreciate you, and moments that make you feel
+      incredibly lucky to be alive.
+    </p>
+
+    <p>
+      And if this little museum manages to make you smile,
+      then its entire purpose has been fulfilled.
+    </p>
+
+    <p>
+      Because, Avani, you deserve to be celebrated.
+      Not just on special occasions. Not just when
+      everything is going perfectly. Just because
+      you are you.
+    </p>
+
+    <p>
+      Thank you for being one of the most beautiful
+      inspirations for something created with so much love.
+    </p>
+
+    <p>Keep being wonderfully, ridiculously, beautifully you.</p>
+
+    <div class="signature">
+      With all my love,<br>
+      Your Booboo ♡
+    </div>
+
+  </div>
+
+</section>
+
+<footer>
+  <span>THE AVANI MUSEUM</span>
+  <span>ONE OF ONE. NEVER REPLICATED.</span>
+</footer>
+
+<script>
+function toggleExhibit(card){
+  card.classList.toggle('open');
+}
+
+function reveal(){
+  const room=document.getElementById('finalReveal');
+  room.style.display='block';
+  room.scrollIntoView({behavior:'smooth',block:'center'});
+}
+</script>
+
+</body>
+</html>
